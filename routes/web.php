@@ -42,6 +42,9 @@ Route::middleware(['auth', 'record.access'])->group(function () {
     Route::patch('/cases/{legal_case}/restore', [LegalCaseController::class, 'restore'])
         ->withTrashed()
         ->name('cases.restore');
+    // ── Panel A: archive / unarchive a case ──
+    Route::patch('/cases/{legal_case}/archive', [LegalCaseController::class, 'archive'])->name('cases.archive');
+    Route::patch('/cases/{legal_case}/unarchive', [LegalCaseController::class, 'unarchive'])->name('cases.unarchive');
     Route::resource('cases', LegalCaseController::class)
         ->parameters(['cases' => 'legal_case']);
 

@@ -291,6 +291,9 @@ class DocumentController extends Controller
         // { client_id: [ {id, label}, ... ] } — powers the dependent "Case" dropdown
         $casesByClient = LegalCase::query()
             ->visibleTo(auth()->user())   // R3: only cases you may see
+            // Panel A: archived cases are not offered (the document's own case stays listed when editing)
+            ->where(fn ($q) => $q->where('status', '!=', CaseStatus::Archived->value)
+                ->when($document?->legal_case_id, fn ($q, $id) => $q->orWhere('id', $id)))
             ->orderByDesc('date_opened')
             ->get(['id', 'client_id', 'case_code', 'title', 'status'])
             ->groupBy('client_id')

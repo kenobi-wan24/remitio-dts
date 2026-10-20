@@ -20,6 +20,7 @@ use Illuminate\Validation\Rule;
  *   mark as signed      → who signed
  *   release to client   → received by (name) required
  *   archive             → location required
+ *   unarchive           → reason (remarks) required; lawyer only
  *   receive back        → remarks required
  *   hand over           → person (not the current holder)
  *   send out of office  → destination, purpose, carried by (R2); remarks if purpose is "Other"
@@ -96,7 +97,7 @@ class StoreDocumentMovementRequest extends FormRequest
             'expected_back' => ['nullable', 'date', 'after_or_equal:today'],
 
             'remarks' => [
-                Rule::requiredIf(in_array($action, ['revision_required', 'received', 'status_corrected'], true)
+                Rule::requiredIf(in_array($action, ['revision_required', 'received', 'status_corrected', 'unarchived'], true)
                     || ($action === 'sent_out' && $this->input('purpose') === 'Other')),
                 'nullable', 'string', 'max:1000',
             ],

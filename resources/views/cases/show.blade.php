@@ -1,7 +1,10 @@
 <x-app-layout :title="$case->case_code">
     <x-page-header :title="$case->title" :back="route('cases.index')">
         <x-slot name="actions">
-            <x-button variant="secondary" :href="route('cases.edit', $case)" icon="pencil-square">Edit</x-button>
+            @include('cases._archive-actions')
+            @can('update', $case)
+                <x-button variant="secondary" :href="route('cases.edit', $case)" icon="pencil-square">Edit</x-button>
+            @endcan
             @can('delete', $case)
                 <x-confirm-delete :action="route('cases.destroy', $case)"
                     title="Delete case {{ $case->case_code }}?"
@@ -61,6 +64,16 @@
                             <dd class="mt-0.5 text-slate-900">{{ $case->date_closed?->format('M d, Y') ?? '—' }}</dd>
                         </div>
                     </div>
+                    @if ($case->isArchived())
+                        <div>
+                            <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Archived</dt>
+                            <dd class="mt-0.5 text-slate-900">
+                                {{ $case->archived_at?->format('M d, Y h:i A') ?? '—' }}
+                                @if ($case->archiver) <span class="text-slate-500">by {{ $case->archiver->name }}</span> @endif
+                            </dd>
+                            <dd class="text-xs text-slate-500">Kept at: {{ $case->archive_location ?? '—' }}</dd>
+                        </div>
+                    @endif
                     <div>
                         <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Recorded</dt>
                         <dd class="mt-0.5 text-slate-900">

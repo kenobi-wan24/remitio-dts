@@ -32,7 +32,7 @@ class StoreLegalCaseRequest extends FormRequest
             'is_confidential' => ['nullable', 'boolean'], // R3: applied only for lawyers (see caseData)
             'urgency' => ['nullable', Rule::enum(\App\Enums\Urgency::class)], // R4: lawyers only (see caseData)
             'handling_attorney_id' => ['nullable', Rule::exists('users', 'id')->whereIn('role', UserRole::lawyerValues())],
-            'status' => ['required', Rule::enum(CaseStatus::class)],
+            'status' => ['required', Rule::in(array_keys(CaseStatus::selectable()))],
             'date_opened' => ['required', 'date', 'before_or_equal:today'],
             'date_closed' => ['nullable', 'date', 'after_or_equal:date_opened', 'before_or_equal:today'],
             'description' => ['nullable', 'string', 'max:5000'],

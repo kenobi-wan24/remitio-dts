@@ -15,9 +15,22 @@ class LegalCasePolicy
         return $legalCase->isVisibleTo($user);
     }
 
+    /** Panel A: an archived case is read-only until a lawyer unarchives it. */
     public function update(User $user, LegalCase $legalCase): bool
     {
-        return $legalCase->isVisibleTo($user);
+        return ! $legalCase->isArchived() && $legalCase->isVisibleTo($user);
+    }
+
+    /** Panel A: whoever may edit a case may archive it (the controller checks it is closed and finished). */
+    public function archive(User $user, LegalCase $legalCase): bool
+    {
+        return ! $legalCase->isArchived() && $legalCase->isVisibleTo($user);
+    }
+
+    /** Panel A: taking a case out of the archive is a lawyer's decision. */
+    public function unarchive(User $user, LegalCase $legalCase): bool
+    {
+        return $user->isLawyer() && $legalCase->isArchived() && $legalCase->isVisibleTo($user);
     }
 
     /** R3: only lawyers decide what is confidential. */

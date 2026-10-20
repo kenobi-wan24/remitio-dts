@@ -252,7 +252,7 @@ class ReportController extends Controller
             'standalone' => $standalone,
             'stats' => [
                 'cases' => $cases->count(),
-                'active_cases' => $cases->reject(fn ($c) => $c->status === \App\Enums\CaseStatus::Closed)->count(),
+                'active_cases' => $cases->reject(fn ($c) => in_array($c->status, [\App\Enums\CaseStatus::Closed, \App\Enums\CaseStatus::Archived], true))->count(),
                 'documents' => $allDocuments->count(),
                 'in_process' => $allDocuments->reject(fn ($d) => $d->status->isFinal())->count(),
             ],

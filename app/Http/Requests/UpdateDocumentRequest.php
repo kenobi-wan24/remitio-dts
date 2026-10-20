@@ -35,6 +35,14 @@ class UpdateDocumentRequest extends FormRequest
                 Rule::exists('legal_cases', 'id')
                     ->where('client_id', $this->input('client_id'))
                     ->whereNull('deleted_at'),
+                // Panel A: nothing new goes under an archived case (a document already in it may stay)
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    $current = $this->route('document')?->legal_case_id;
+                    if ($value && (int) $value !== (int) $current
+                        && \App\Models\LegalCase::query()->whereKey($value)->where('status', \App\Enums\CaseStatus::Archived->value)->exists()) {
+                        $fail('The selected case is archived. A lawyer must unarchive it first.');
+                    }
+                },
                 // R3: you can only file a document under a case you may see
                 function (string $attribute, mixed $value, \Closure $fail) {
                     if ($value && ! \App\Models\LegalCase::query()->whereKey($value)->visibleTo($this->user())->exists()) {

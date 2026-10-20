@@ -1,0 +1,53 @@
+PANEL REVISIONS — PHASE A: ARCHIVE
+Accounts (password: password): admin@remitio.test - attorney@remitio.test (Lawyer) - secretary@remitio.test (Staff)
+
+AFTER EXTRACTING (over your existing folder)
+  php artisan migrate
+  npm run build
+  php artisan optimize:clear
+  (optional) php artisan test  (135 tests)
+  (optional, fresh demo data) php artisan migrate:fresh --seed   <- this ERASES the database
+
+DOCUMENTS - ARCHIVE  (sign in as secretary)
+[ ] Open a Released document: an "Archive" button is at the top right, next to Edit
+[ ] A document that is NOT Released (Draft, Review, Approved...) has no Archive button
+[ ] Click Archive: a window asks "Where is it archived?" (required) and optional remarks
+[ ] Leaving the location empty is blocked; the window opens again with the message
+[ ] Saving with a location (e.g. Archive Room - Box 4): status Archived, Location shows the box,
+    "Currently With" shows Out of office
+[ ] Tracking History has a new "Archived" line with the location
+[ ] Documents -> Archived tab lists it; the "In process" filter does not
+[ ] The Archive option inside Update Tracking still works the same way (location required)
+
+DOCUMENTS - UNARCHIVE
+[ ] Secretary on an Archived document: no Unarchive button; Update Tracking says
+    "This document is archived. A lawyer can unarchive it if it is needed again."
+[ ] Sign in as attorney: Archived document shows an "Unarchive" button
+[ ] The window asks for a reason (required); empty is blocked
+[ ] After saving: status Released, Location empty, History has an "Unarchived" line with the reason
+[ ] The document can be archived again
+
+CASES - ARCHIVE  (sign in as secretary)
+[ ] An Open or Active case has no "Archive case" button
+[ ] Edit a case, set Status to Closed (all its documents already Released or Archived):
+    the case page now shows "Archive case"
+[ ] Closed case that still has a document in process: Archive case -> error saying how many
+    documents are still in process; the case stays Closed
+[ ] Archive case with an empty location is blocked
+[ ] Archive case with a location (e.g. Archive Room - Cabinet 3): badge "Archived";
+    Case Details shows Archived date, who, and "Kept at"
+[ ] Cases -> Archived tab lists it
+[ ] Dashboard "Active Cases" does not count it
+
+CASES - ARCHIVED IS READ-ONLY
+[ ] No Edit button on an archived case; opening its /edit address shows 403
+[ ] New Case and Edit Case: the Status dropdown has no "Archived" option
+[ ] Record Document: the archived case is not in the Case dropdown for its client
+
+CASES - UNARCHIVE
+[ ] Secretary: no Unarchive button on an archived case
+[ ] Attorney: "Unarchive case" -> case is Closed again, Archived details are gone, Edit button is back
+
+ADMINISTRATION (admin)
+[ ] Administration -> Permissions: two new rows under Document workflow
+    (archive: all roles; unarchive: Admin and Lawyer only)

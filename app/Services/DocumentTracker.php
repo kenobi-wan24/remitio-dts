@@ -32,7 +32,7 @@ class DocumentTracker
         'finalized' => [MovementAction::Signed],          // "Signed & Sealed"
         'signed_sealed' => [MovementAction::ReleasedToClient],
         'released' => [MovementAction::Archived, MovementAction::Received],
-        'archived' => [],
+        'archived' => [MovementAction::Unarchived],   // Panel A: lawyer only (hidden from staff by isLawyerOnly)
     ];
 
     /** R2: document columns when the physical copy is in the office. */
@@ -56,6 +56,7 @@ class DocumentTracker
         'signed' => DocumentStatus::SignedSealed,
         'released_to_client' => DocumentStatus::Released,
         'archived' => DocumentStatus::Archived,
+        'unarchived' => DocumentStatus::Released,
     ];
 
     /**
@@ -137,7 +138,7 @@ class DocumentTracker
                 MovementAction::Forwarded => (int) $data['to_user_id'],
                 MovementAction::SubmittedForReview, MovementAction::Resubmitted => (int) $data['lawyer_id'],
                 MovementAction::Approved, MovementAction::RevisionRequired => $this->sentToLawyerBy($document) ?? $fromHolder,
-                MovementAction::ReleasedToClient, MovementAction::Archived => null,
+                MovementAction::ReleasedToClient, MovementAction::Archived, MovementAction::Unarchived => null,
                 MovementAction::Received => $actor->id,
                 // R2: the responsible person doesn't change while the copy is out
                 MovementAction::SentOut, MovementAction::ReturnedToOffice => $fromHolder,
@@ -188,6 +189,7 @@ class DocumentTracker
                 'current_holder_id' => $toHolder,
                 'physical_location' => match (true) {
                     $action === MovementAction::ReleasedToClient,
+                    $action === MovementAction::Unarchived,
                     $action === MovementAction::StatusCorrected && $toStatus === DocumentStatus::Released => null,
                     $action === MovementAction::SentOut => $document->physical_location, // office spot kept for its return
                     default => $location ?? $document->physical_location,
@@ -278,6 +280,7 @@ class DocumentTracker
             MovementAction::Finalized => 'Finalized. Waiting for the lawyer\'s signature and seal.',
             MovementAction::ReleasedToClient => 'Released to client. The document is now out of the office.',
             MovementAction::Archived => 'Document archived.',
+            MovementAction::Unarchived => 'Document unarchived. It is back to Released.',
             MovementAction::Received => "Received back. Now with {$to}.",
             MovementAction::Forwarded => "Handed over to {$to}.",
             MovementAction::StatusCorrected => "Status corrected to {$movement->to_status->label()}.",
