@@ -62,7 +62,7 @@
 
     <x-card title="Status">
         <div class="grid gap-5 sm:grid-cols-3">
-            <x-form.select name="status" label="Status" :options="CaseStatus::options()" :selected="$case->status"
+            <x-form.select name="status" label="Status" :options="CaseStatus::selectable()" :selected="$case->status"
                 required x-model="status" />
             <x-form.input name="date_opened" type="date" label="Date Opened" :value="$case->date_opened" required
                 max="{{ today()->toDateString() }}" />

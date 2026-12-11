@@ -30,6 +30,8 @@ class PermissionController extends Controller
             ['Hand over, send out of office, log return', true, true, true],
             ['Approve / ask for revision (marks the FINAL version)', true, true, false],
             ['Correct a wrong status (reason required)', true, true, false],
+            ['Archive a released document, or a closed case with nothing in process (location required)', true, true, true],
+            ['Unarchive a document or a case (reason required for a document)', true, true, false],
         ],
         'Priority' => [
             ['Change a document\'s urgency (reason required, kept in its history)', true, true, false],

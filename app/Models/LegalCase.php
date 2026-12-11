@@ -36,6 +36,9 @@ class LegalCase extends Model
         'urgency',
         'date_opened',
         'date_closed',
+        'archived_at',
+        'archived_by',
+        'archive_location',
         'description',
         'created_by',
     ];
@@ -47,6 +50,7 @@ class LegalCase extends Model
             'status' => CaseStatus::class,
             'date_opened' => 'date',
             'date_closed' => 'date',
+            'archived_at' => 'datetime',
             'is_confidential' => 'boolean',
             'urgency' => \App\Enums\Urgency::class,
         ];
@@ -112,7 +116,7 @@ class LegalCase extends Model
 
     public function scopeOngoing(Builder $query): Builder
     {
-        return $query->where('status', '!=', CaseStatus::Closed->value);
+        return $query->whereNotIn('status', [CaseStatus::Closed->value, CaseStatus::Archived->value]);
     }
 
     // ── Relationships ───────────────────────────────────────
@@ -135,6 +139,16 @@ class LegalCase extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function archiver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'archived_by');
+    }
+
+    public function isArchived(): bool
+    {
+        return $this->status === CaseStatus::Archived;
     }
 
     // ── Activity log (Phase 9) ──────────────────────────────

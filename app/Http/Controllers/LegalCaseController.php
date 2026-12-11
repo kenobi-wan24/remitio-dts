@@ -116,16 +116,72 @@ class LegalCaseController extends Controller
 
     public function edit(LegalCase $legalCase): View
     {
+        Gate::authorize('update', $legalCase);   // Panel A: archived cases are read-only
+
         return view('cases.edit', ['case' => $legalCase, ...$this->formOptions($legalCase)]);
     }
 
     public function update(UpdateLegalCaseRequest $request, LegalCase $legalCase): RedirectResponse
     {
+        Gate::authorize('update', $legalCase);
+
         $legalCase->update($request->caseData());
 
         return redirect()
             ->route('cases.show', $legalCase)
             ->with('success', 'Case details updated.');
+    }
+
+    /**
+     * Panel A — archive a case: it must be Closed, have no document still in process,
+     * and the person says where the case file is kept.
+     */
+    public function archive(Request $request, LegalCase $legalCase): RedirectResponse
+    {
+        Gate::authorize('archive', $legalCase);
+
+        $data = $request->validate(
+            ['archive_location' => ['required', 'string', 'max:255']],
+            ['archive_location.required' => 'Enter where the case file is archived (e.g. Archive Room - Cabinet 3).'],
+        );
+
+        if ($legalCase->status !== CaseStatus::Closed) {
+            return back()->with('error', 'Close the case first (set its status to Closed), then archive it.');
+        }
+
+        $inProcess = $legalCase->documents()->open()->count();   // every document, including ones this user may not see
+        if ($inProcess > 0) {
+            return back()->with('error', 'This case still has '.$inProcess.' '.str('document')->plural($inProcess)
+                .' in process. Release or archive '.($inProcess === 1 ? 'it' : 'them').' before archiving the case.');
+        }
+
+        $legalCase->update([
+            'status' => CaseStatus::Archived,
+            'archived_at' => now(),
+            'archived_by' => $request->user()->id,
+            'archive_location' => $data['archive_location'],
+        ]);
+
+        return redirect()
+            ->route('cases.show', $legalCase)
+            ->with('success', "Case {$legalCase->case_code} archived.");
+    }
+
+    /** Panel A — a lawyer takes a case out of the archive; it goes back to Closed. */
+    public function unarchive(LegalCase $legalCase): RedirectResponse
+    {
+        Gate::authorize('unarchive', $legalCase);
+
+        $legalCase->update([
+            'status' => CaseStatus::Closed,
+            'archived_at' => null,
+            'archived_by' => null,
+            'archive_location' => null,
+        ]);
+
+        return redirect()
+            ->route('cases.show', $legalCase)
+            ->with('success', "Case {$legalCase->case_code} unarchived. It is Closed again.");
     }
 
     public function destroy(LegalCase $legalCase): RedirectResponse

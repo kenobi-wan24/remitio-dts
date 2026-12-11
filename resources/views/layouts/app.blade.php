@@ -53,7 +53,8 @@
                         class="block w-full rounded-lg border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:ring-slate-400">
                 </form>
 
-                <div class="ml-auto">
+                <div class="ml-auto flex items-center gap-1">
+                    <x-notification-bell />
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
                             <button type="button" class="flex items-center gap-2 rounded-lg p-1.5 text-left hover:bg-slate-100">

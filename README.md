@@ -145,3 +145,9 @@ Covers: access control and roles, document tracking, file versioning, duplicate 
 | Backups unavailable | enable `extension=zip` in php.ini |
 | Uploads fail / "too large" | raise `upload_max_filesize` and `post_max_size` in php.ini |
 | Other PCs can't connect | start with `start-dts.bat` (uses `--host=0.0.0.0`) and allow PHP in the firewall |
+
+## Email notifications (bell + Gmail)
+
+People are notified (bell and email) when a document is handed to them, sent for review, approved, returned for revision and so on.
+Setup (Gmail App Password, `.env`, the notification sender window) is in `NOTIFICATIONS_SETUP.txt`.
+`start-dts.bat` starts the web server and the notification sender (`start-queue.bat`) together.

@@ -14,7 +14,7 @@
 @endphp
 
 @if (empty($availableActions))
-    <p class="text-sm text-slate-500">This document is archived. No further steps.</p>
+    <p class="text-sm text-slate-500">This document is archived. A lawyer can unarchive it if it is needed again.</p>
 @else
 <form method="POST" action="{{ route('documents.movements.store', $document) }}" enctype="multipart/form-data"
     x-data="{
@@ -182,11 +182,11 @@
         {{-- Remarks --}}
         <div class="sm:col-span-2">
             <label for="remarks" class="block text-sm font-medium text-slate-700">
-                <span x-text="is('status_corrected') ? 'Reason for the correction' : 'Remarks'"></span>
-                <span x-show="is('revision_required', 'received', 'status_corrected')" class="text-red-500">*</span>
+                <span x-text="is('status_corrected') ? 'Reason for the correction' : (is('unarchived') ? 'Reason for unarchiving' : 'Remarks')"></span>
+                <span x-show="is('revision_required', 'received', 'status_corrected', 'unarchived')" class="text-red-500">*</span>
                 <span x-show="is('sent_out')" class="text-xs font-normal text-slate-400">(required if purpose is Other)</span>
             </label>
-            <textarea id="remarks" name="remarks" rows="2" maxlength="1000" x-bind:required="is('revision_required', 'received', 'status_corrected')"
+            <textarea id="remarks" name="remarks" rows="2" maxlength="1000" x-bind:required="is('revision_required', 'received', 'status_corrected', 'unarchived')"
                 :placeholder="{
                     drafting_started: 'The lawyer\'s instructions, e.g. Prepare an SPA authorizing Juan Dela Cruz to process the property documents',
                     submitted_for_review: 'e.g. Draft ready for your review',
@@ -197,6 +197,7 @@
                     finalized: 'e.g. Content final; printed for signature and seal',
                     released_to_client: 'e.g. Original and 1 copy released',
                     archived: 'e.g. Matter completed',
+                    unarchived: 'Required — why it is needed again, e.g. Client asked for a certified copy',
                     received: 'Required — why it came back',
                     forwarded: 'e.g. Passed to the clerk for photocopying',
                     status_corrected: 'Required — e.g. Marked as signed by mistake; the lawyer has not signed it yet',

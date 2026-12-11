@@ -1,0 +1,767 @@
+{
+  "_note": "Master test case list. Expected results come from the user stories / acceptance criteria (user_stories.json). actual / status / remarks / evidence are filled in only from real execution results (testing/reports/results.json). Demo accounts are from database/seeders/UserSeeder.php (password: password).",
+  "cases": [
+    {
+      "id": "TC-001",
+      "us": "US-01",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Sign in with a valid, active account",
+      "pre": "System running; account admin@remitio.test is active; user is signed out.",
+      "steps": [
+        "Open the sign-in page (/login).",
+        "Enter the email and password.",
+        "Click Sign in."
+      ],
+      "data": "Email: admin@remitio.test; Password: password",
+      "expected": "The user is taken to the Dashboard, and the top bar shows the user's name (Atty. Carmela Reyes) and role."
+    },
+    {
+      "id": "TC-002",
+      "us": "US-02",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Administrator creates a new Staff account and the new user can sign in",
+      "pre": "Signed in as Administrator. Email qa.staff@remitio.test does not exist yet.",
+      "steps": [
+        "Go to Administration > Users > New User.",
+        "Fill in name, email, role and password (twice).",
+        "Click Create Account.",
+        "Sign out, then sign in with the new account."
+      ],
+      "data": "Name: QA Staff Tester; Email: qa.staff@remitio.test; Role: Staff; Password: Qatest2026",
+      "expected": "A success message is shown and the account is listed under Users; the new user signs in and reaches the Dashboard."
+    },
+    {
+      "id": "TC-003",
+      "us": "US-03",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Add an individual client with valid data",
+      "pre": "Signed in as Staff (secretary@remitio.test).",
+      "steps": [
+        "Go to Clients > New Client.",
+        "Choose Individual and Regular.",
+        "Fill in the client details.",
+        "Click Save Client."
+      ],
+      "data": "Last name: QA-Delacruz; First name: Juan; Civil status: Single; Gender: Male; Contact: 0917 123 4567; Email: juan.qa@example.com",
+      "expected": "The client is saved, a client code in the format CL-2026-#### is shown, and the client profile opens."
+    },
+    {
+      "id": "TC-004",
+      "us": "US-04",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Open a case for an existing client",
+      "pre": "Signed in as Staff. Client from TC-003 exists.",
+      "steps": [
+        "Go to Cases > New Case.",
+        "Enter the title, choose the client, case type, status and date opened.",
+        "Click Open Case."
+      ],
+      "data": "Title: QA Collection of Sum of Money; Client: QA-Delacruz, Juan; Type: Civil; Status: Open; Date opened: today (2026-12-11)",
+      "expected": "The case is saved with a case code in the format RR-2026-#### and the case page shows client QA-Delacruz, Juan."
+    },
+    {
+      "id": "TC-005",
+      "us": "US-05",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Record a received document with an attachment",
+      "pre": "Signed in as Staff. Client (TC-003) and case (TC-004) exist.",
+      "steps": [
+        "Go to Documents > Record Document.",
+        "Enter title and type; choose the client and the case.",
+        "Set date received and current holder; attach a PDF.",
+        "Click Record Document."
+      ],
+      "data": "Title: QA Demand Letter for Collection; Type: Demand Letter; Date received: 2026-12-11; Holder: Jessa Mae Torres; File: qa_sample.pdf (2 KB)",
+      "expected": "The document is saved with a tracking code DOC-2026-#####, status Received ('Request In'), holder Jessa Mae Torres, and the PDF is listed under Files."
+    },
+    {
+      "id": "TC-006",
+      "us": "US-06",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Record a movement: Start drafting",
+      "pre": "Signed in as Staff; document from TC-005 is in status Request In.",
+      "steps": [
+        "Open the document.",
+        "In Update Tracking choose Start drafting, enter remarks.",
+        "Click Start drafting."
+      ],
+      "data": "Remarks: QA - drafting started",
+      "expected": "Status changes to the drafting status, and the Tracking History shows a new entry with the user's name, date/time and the remarks."
+    },
+    {
+      "id": "TC-007",
+      "us": "US-06",
+      "ac": "AC1, AC2",
+      "category": "Positive",
+      "scenario": "Forward the document to another staff member",
+      "pre": "Signed in as Staff (current holder Jessa Mae Torres); document from TC-005.",
+      "steps": [
+        "Open the document.",
+        "Choose Hand over, select Rodel Navarro, enter remarks.",
+        "Submit."
+      ],
+      "data": "To: Rodel Navarro; Remarks: QA - forwarded for encoding",
+      "expected": "'Currently With' changes to Rodel Navarro and the Tracking History shows a Forwarded entry from Jessa Mae Torres to Rodel Navarro."
+    },
+    {
+      "id": "TC-008",
+      "us": "US-07",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Submit the draft for review with a new file version",
+      "pre": "Signed in as Rodel Navarro (clerk@remitio.test), the holder; document is in drafting.",
+      "steps": [
+        "Open the document.",
+        "Choose Submit for review, select the lawyer, attach the draft file.",
+        "Submit."
+      ],
+      "data": "Lawyer: Atty. Daniel Uy; Draft file: qa_draft_v1.docx",
+      "expected": "Status becomes For Review, the holder becomes Atty. Daniel Uy, and qa_draft_v1.docx is listed under Files & Versions as version 1."
+    },
+    {
+      "id": "TC-009",
+      "us": "US-06",
+      "ac": "AC1, AC4",
+      "category": "Positive",
+      "scenario": "Lawyer approves the submitted version",
+      "pre": "Signed in as Lawyer (attorney@remitio.test); document from TC-008 is For Review.",
+      "steps": [
+        "Open the document.",
+        "Choose Approve and select the version.",
+        "Submit."
+      ],
+      "data": "Version: qa_draft_v1.docx",
+      "expected": "Status becomes Approved and the Tracking History shows an Approved entry by Atty. Daniel Uy."
+    },
+    {
+      "id": "TC-010",
+      "us": "US-08",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Search by the exact tracking code",
+      "pre": "Signed in as Staff; document from TC-005 exists.",
+      "steps": [
+        "Type the document's tracking code in the top search box.",
+        "Press Enter."
+      ],
+      "data": "Tracking code from TC-005",
+      "expected": "The document's details page opens directly."
+    },
+    {
+      "id": "TC-011",
+      "us": "US-08",
+      "ac": "AC2",
+      "category": "Positive",
+      "scenario": "Keyword search lists matching records",
+      "pre": "Signed in as Staff; records from TC-003 to TC-005 exist.",
+      "steps": [
+        "Type the keyword in the top search box.",
+        "Press Enter."
+      ],
+      "data": "Keyword: QA-Delacruz",
+      "expected": "The results list the client QA-Delacruz, Juan, and the matching case and/or document."
+    },
+    {
+      "id": "TC-012",
+      "us": "US-10",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Export the Documents report to CSV",
+      "pre": "Signed in as Staff; document from TC-005 exists.",
+      "steps": [
+        "Go to Reports > Documents report.",
+        "Click Export CSV."
+      ],
+      "data": "No filters",
+      "expected": "A CSV file is downloaded, has a header row, and contains the tracking code of the TC-005 document."
+    },
+    {
+      "id": "TC-013",
+      "us": "US-11",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Administrator deletes a document and restores it",
+      "pre": "Signed in as Administrator; a test document exists (recorded for this test).",
+      "steps": [
+        "Record document 'QA Delete-Restore Test'.",
+        "Click Delete and confirm.",
+        "Open Documents > deleted records and find it.",
+        "Click Restore."
+      ],
+      "data": "Title: QA Delete-Restore Test",
+      "expected": "After delete the document disappears from the Documents list and appears in the deleted records list; after Restore it is back in the Documents list."
+    },
+    {
+      "id": "TC-014",
+      "us": "US-12",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Archive a Closed case that has no document in process",
+      "pre": "Signed in as Staff; case 'QA Case to Archive' exists for client QA-Delacruz with status Closed and no documents.",
+      "steps": [
+        "Open the case.",
+        "Click Archive case.",
+        "Enter where it is kept.",
+        "Confirm."
+      ],
+      "data": "Kept at: Archive Room - Cabinet 3",
+      "expected": "The case shows the Archived badge, and Case Details shows the archived date, who archived it and 'Kept at: Archive Room - Cabinet 3'."
+    },
+    {
+      "id": "TC-015",
+      "us": "US-14",
+      "ac": "AC1",
+      "category": "Positive",
+      "scenario": "Administrator creates a backup",
+      "pre": "Signed in as Administrator.",
+      "steps": [
+        "Go to Administration > Backup & Restore.",
+        "Click Back Up Now."
+      ],
+      "data": "-",
+      "expected": "A success message is shown and a new dated .zip backup is listed."
+    },
+    {
+      "id": "TC-016",
+      "us": "US-09",
+      "ac": "AC1, AC2",
+      "category": "Positive",
+      "scenario": "Dashboard 'held by me' figure matches the documents I hold",
+      "pre": "Signed in as Staff (secretary@remitio.test).",
+      "steps": [
+        "Open the Dashboard and read the documents-held-by-me figure.",
+        "Open Documents filtered to documents with me and read the total."
+      ],
+      "data": "-",
+      "expected": "The dashboard shows the KPI cards, and the 'held by me' figure equals the number of documents listed as with me."
+    },
+    {
+      "id": "TC-017",
+      "us": "US-01",
+      "ac": "AC2",
+      "category": "Negative",
+      "scenario": "Sign in with a wrong password",
+      "pre": "User is signed out.",
+      "steps": [
+        "Open /login.",
+        "Enter a valid email with a wrong password.",
+        "Click Sign in."
+      ],
+      "data": "Email: secretary@remitio.test; Password: WrongPass99",
+      "expected": "An error message is shown and the user stays on the sign-in page (not signed in)."
+    },
+    {
+      "id": "TC-018",
+      "us": "US-01",
+      "ac": "AC3",
+      "category": "Negative",
+      "scenario": "Sign in with empty email and password",
+      "pre": "User is signed out.",
+      "steps": [
+        "Open /login.",
+        "Leave both fields empty.",
+        "Click Sign in."
+      ],
+      "data": "Email: (blank); Password: (blank)",
+      "expected": "The form is not accepted; the user is told the fields are required and stays on the sign-in page."
+    },
+    {
+      "id": "TC-019",
+      "us": "US-01",
+      "ac": "AC4",
+      "category": "Negative",
+      "scenario": "A deactivated account cannot sign in",
+      "pre": "Account qa.staff@remitio.test (TC-002) exists. Administrator deactivates it.",
+      "steps": [
+        "As Administrator, deactivate QA Staff Tester in Users.",
+        "Sign out.",
+        "Sign in as qa.staff@remitio.test."
+      ],
+      "data": "Email: qa.staff@remitio.test; Password: Qatest2026",
+      "expected": "Sign-in is refused with a message and the user does not reach the Dashboard."
+    },
+    {
+      "id": "TC-020",
+      "us": "US-01",
+      "ac": "AC5",
+      "category": "Negative",
+      "scenario": "Open a protected page without signing in",
+      "pre": "User is signed out.",
+      "steps": [
+        "Type /documents in the address bar."
+      ],
+      "data": "URL: /documents",
+      "expected": "The user is redirected to the sign-in page; no document data is shown."
+    },
+    {
+      "id": "TC-021",
+      "us": "US-02",
+      "ac": "AC2",
+      "category": "Negative",
+      "scenario": "Create a user with an email that already exists",
+      "pre": "Signed in as Administrator.",
+      "steps": [
+        "Go to Users > New User.",
+        "Enter an existing email.",
+        "Click Create Account."
+      ],
+      "data": "Name: QA Duplicate; Email: secretary@remitio.test; Role: Staff; Password: Qatest2026",
+      "expected": "An error says the email is already taken and no new account is created."
+    },
+    {
+      "id": "TC-022",
+      "us": "US-02",
+      "ac": "AC6",
+      "category": "Negative",
+      "scenario": "Staff tries to open administration pages",
+      "pre": "Signed in as Staff (secretary@remitio.test).",
+      "steps": [
+        "Type /admin/users in the address bar.",
+        "Type /admin/activity-logs.",
+        "Type /admin/backups."
+      ],
+      "data": "URLs: /admin/users, /admin/activity-logs, /admin/backups",
+      "expected": "Access is denied (403 / not authorized) for every page; the Administration menu is not shown to Staff."
+    },
+    {
+      "id": "TC-023",
+      "us": "US-02",
+      "ac": "AC5",
+      "category": "Negative",
+      "scenario": "Administrator tries to deactivate their own account",
+      "pre": "Signed in as Administrator (admin@remitio.test).",
+      "steps": [
+        "Go to Users.",
+        "Try to deactivate own account (send the deactivate request for own user)."
+      ],
+      "data": "User: Atty. Carmela Reyes (self)",
+      "expected": "The action is refused with a message and the account stays active."
+    },
+    {
+      "id": "TC-024",
+      "us": "US-03",
+      "ac": "AC2",
+      "category": "Negative",
+      "scenario": "Save a client with required fields missing",
+      "pre": "Signed in as Staff.",
+      "steps": [
+        "Go to Clients > New Client (Individual, Regular).",
+        "Fill in only the first name.",
+        "Click Save Client.",
+        "Repeat with the browser's required-field check bypassed to confirm the server also refuses."
+      ],
+      "data": "First name: Maria; all other required fields blank",
+      "expected": "The client is not saved; the missing required fields are reported to the user."
+    },
+    {
+      "id": "TC-025",
+      "us": "US-03",
+      "ac": "AC5",
+      "category": "Negative",
+      "scenario": "Possible duplicate client warning",
+      "pre": "Signed in as Staff; client QA-Delacruz, Juan (TC-003) exists.",
+      "steps": [
+        "Go to Clients > New Client.",
+        "Enter the same name and contact number as TC-003.",
+        "Click Save Client."
+      ],
+      "data": "Last name: QA-Delacruz; First name: Juan; Single; Male; Contact: 0917 123 4567",
+      "expected": "A 'possible duplicate client' warning listing the existing client is shown, and the client is not saved unless the user confirms."
+    },
+    {
+      "id": "TC-026",
+      "us": "US-03",
+      "ac": "AC3",
+      "category": "Negative",
+      "scenario": "Contact number containing letters",
+      "pre": "Signed in as Staff.",
+      "steps": [
+        "Go to Clients > New Client.",
+        "Fill in valid details but an invalid contact number.",
+        "Click Save Client."
+      ],
+      "data": "Last name: QA-Ramos; First: Ana; Single; Female; Contact: 0917ABC4567",
+      "expected": "The contact number is rejected with a message and the client is not saved."
+    },
+    {
+      "id": "TC-027",
+      "us": "US-05",
+      "ac": "AC4",
+      "category": "Negative",
+      "scenario": "Upload a file type that is not allowed",
+      "pre": "Signed in as Staff; document from TC-005 exists.",
+      "steps": [
+        "Open the document.",
+        "In Files choose a .txt file.",
+        "Click Upload."
+      ],
+      "data": "File: qa_notes.txt (plain text)",
+      "expected": "The upload is rejected with a message about allowed file types; the file is not added."
+    },
+    {
+      "id": "TC-028",
+      "us": "US-05",
+      "ac": "AC5",
+      "category": "Negative",
+      "scenario": "Possible duplicate document warning",
+      "pre": "Signed in as Staff; document from TC-005 exists (same client, type, title, recorded today).",
+      "steps": [
+        "Go to Record Document.",
+        "Enter the same title, type and client as TC-005.",
+        "Click Record Document."
+      ],
+      "data": "Title: QA Demand Letter for Collection; Type: Demand Letter; Client: QA-Delacruz, Juan",
+      "expected": "A possible-duplicate warning is shown and the document is not recorded unless the user confirms."
+    },
+    {
+      "id": "TC-029",
+      "us": "US-06",
+      "ac": "AC2",
+      "category": "Negative",
+      "scenario": "Forward a document without choosing the receiver",
+      "pre": "Signed in as Staff who holds a document in process.",
+      "steps": [
+        "Open the document.",
+        "Choose Forward/Hand over and leave the receiver empty.",
+        "Submit."
+      ],
+      "data": "To: (blank)",
+      "expected": "The movement is not recorded and the user is told to choose who receives the document."
+    },
+    {
+      "id": "TC-030",
+      "us": "US-06",
+      "ac": "AC4",
+      "category": "Negative",
+      "scenario": "Staff tries to approve a document",
+      "pre": "Signed in as Staff; a document is For Review.",
+      "steps": [
+        "Open a For Review document as Staff and look for Approve.",
+        "Send the approve request directly (as a crafted form post)."
+      ],
+      "data": "Action: approved",
+      "expected": "Staff has no Approve option, and a direct approve request is refused; the status does not change."
+    },
+    {
+      "id": "TC-031",
+      "us": "US-06",
+      "ac": "AC3",
+      "category": "Negative",
+      "scenario": "Tracking history cannot be edited or deleted",
+      "pre": "Signed in as Administrator; document from TC-005 has history entries.",
+      "steps": [
+        "Open the document and look for edit/delete controls on Tracking History.",
+        "Send a DELETE request to the movement address directly."
+      ],
+      "data": "DELETE /documents/{id}/movements/{movement}",
+      "expected": "No edit or delete controls exist, and the direct request is refused (no such action); the history is unchanged."
+    },
+    {
+      "id": "TC-032",
+      "us": "US-11",
+      "ac": "AC2",
+      "category": "Negative",
+      "scenario": "Staff tries to delete a document",
+      "pre": "Signed in as Staff; document from TC-005 exists.",
+      "steps": [
+        "Open the document and look for Delete.",
+        "Send the DELETE request directly."
+      ],
+      "data": "DELETE /documents/{id}",
+      "expected": "No Delete button is shown and the direct request is refused (403); the document remains."
+    },
+    {
+      "id": "TC-033",
+      "us": "US-12",
+      "ac": "AC2",
+      "category": "Negative",
+      "scenario": "Archive a case that is not Closed",
+      "pre": "Signed in as Staff; case from TC-004 is Open.",
+      "steps": [
+        "Open the case and look for Archive case.",
+        "Send the archive request directly."
+      ],
+      "data": "Case status: Open; Kept at: Archive Room",
+      "expected": "No Archive case button is shown and the request is refused; the case stays Open."
+    },
+    {
+      "id": "TC-034",
+      "us": "US-14",
+      "ac": "AC2",
+      "category": "Negative",
+      "scenario": "Restore with a wrong confirmation word",
+      "pre": "Signed in as Administrator; at least one backup exists (TC-015).",
+      "steps": [
+        "Go to Backup & Restore > Restore.",
+        "Choose the backup, type 'restore please' instead of RESTORE, enter the password.",
+        "Submit."
+      ],
+      "data": "Confirmation: restore please; Password: password",
+      "expected": "The restore is refused with a message and no data is changed."
+    },
+    {
+      "id": "TC-035",
+      "us": "US-08",
+      "ac": "AC3",
+      "category": "Negative",
+      "scenario": "Search with a keyword that matches nothing",
+      "pre": "Signed in as Staff.",
+      "steps": [
+        "Type the keyword in the top search box.",
+        "Press Enter."
+      ],
+      "data": "Keyword: zzqx-no-such-record",
+      "expected": "The page says no matching records were found."
+    },
+    {
+      "id": "TC-036",
+      "us": "US-01",
+      "ac": "AC6",
+      "category": "Boundary",
+      "scenario": "Failed sign-in attempts at and above the limit of 5",
+      "pre": "Signed out; no recent failed attempts for clerk@remitio.test.",
+      "steps": [
+        "Sign in with a wrong password 5 times; read the message after the 5th.",
+        "Try a 6th time (correct password)."
+      ],
+      "data": "Email: clerk@remitio.test; Wrong password: Wrong123 (x5); 6th: password",
+      "expected": "Attempts 1-5 show the normal invalid-credentials error; the 6th attempt is blocked with a 'too many attempts' message even with the correct password."
+    },
+    {
+      "id": "TC-037",
+      "us": "US-02",
+      "ac": "AC3",
+      "category": "Boundary",
+      "scenario": "Password length below and at the minimum (8)",
+      "pre": "Signed in as Administrator.",
+      "steps": [
+        "New User with a 7-character password; submit.",
+        "New User with an 8-character password; submit."
+      ],
+      "data": "7 chars: Abcde12 (qa.pw7@remitio.test); 8 chars: Abcdef12 (qa.pw8@remitio.test)",
+      "expected": "7 characters is rejected with a minimum-length message; 8 characters is accepted and the account is created."
+    },
+    {
+      "id": "TC-038",
+      "us": "US-03",
+      "ac": "AC3",
+      "category": "Boundary",
+      "scenario": "Contact number length 6 / 7 / 30 / 31 characters",
+      "pre": "Signed in as Staff.",
+      "steps": [
+        "Save a new client with each contact number value (one at a time, unique names)."
+      ],
+      "data": "6: 091712 | 7: 0917123 | 30: 30 digits | 31: 31 digits",
+      "expected": "6 and 31 characters are rejected; 7 and 30 characters are accepted."
+    },
+    {
+      "id": "TC-039",
+      "us": "US-03",
+      "ac": "AC4",
+      "category": "Boundary",
+      "scenario": "Last name length 100 / 101 characters",
+      "pre": "Signed in as Staff.",
+      "steps": [
+        "Save a new client with a 101-character last name.",
+        "Save a new client with a 100-character last name."
+      ],
+      "data": "101 x 'Q' ; 100 x 'Q' (Contact numbers unique)",
+      "expected": "101 characters is rejected with a maximum-length message; 100 characters is accepted."
+    },
+    {
+      "id": "TC-040",
+      "us": "US-04",
+      "ac": "AC3",
+      "category": "Boundary",
+      "scenario": "Date opened today vs tomorrow",
+      "pre": "Signed in as Staff; client from TC-003 exists.",
+      "steps": [
+        "New Case with date opened = tomorrow; submit.",
+        "New Case with date opened = today; submit."
+      ],
+      "data": "Tomorrow: 2026-12-12; Today: 2026-12-11",
+      "expected": "Tomorrow is rejected (cannot be in the future); today is accepted."
+    },
+    {
+      "id": "TC-041",
+      "us": "US-04",
+      "ac": "AC4",
+      "category": "Boundary",
+      "scenario": "Date closed one day before vs equal to date opened",
+      "pre": "Signed in as Staff; client from TC-003 exists.",
+      "steps": [
+        "New Case, Closed, opened 2026-12-01, closed 2026-11-30; submit.",
+        "Same with closed 2026-12-01; submit."
+      ],
+      "data": "Opened 2026-12-01; Closed 2026-11-30 / 2026-12-01",
+      "expected": "A closed date one day before the opened date is rejected; the same date is accepted."
+    },
+    {
+      "id": "TC-042",
+      "us": "US-05",
+      "ac": "AC4",
+      "category": "Boundary",
+      "scenario": "Attachment size exactly 10 MB vs 10 MB + 1 KB",
+      "pre": "Signed in as Staff; document from TC-005 exists.",
+      "steps": [
+        "Upload a 10,240 KB PDF to the document.",
+        "Upload a 10,241 KB PDF."
+      ],
+      "data": "qa_10240KB.pdf (10,485,760 bytes); qa_10241KB.pdf (10,486,784 bytes)",
+      "expected": "The 10,240 KB file is accepted; the 10,241 KB file is rejected with a size message."
+    },
+    {
+      "id": "TC-043",
+      "us": "US-05",
+      "ac": "AC3",
+      "category": "Boundary",
+      "scenario": "Date received today vs tomorrow",
+      "pre": "Signed in as Staff; client from TC-003 exists.",
+      "steps": [
+        "Record Document with date received tomorrow; submit.",
+        "Same with today; submit."
+      ],
+      "data": "Title: QA Date Boundary Doc; Tomorrow 2026-12-12; Today 2026-12-11",
+      "expected": "Tomorrow is rejected; today is accepted and the document is recorded."
+    },
+    {
+      "id": "TC-044",
+      "us": "US-03, US-04, US-05, US-08",
+      "ac": "US-03 AC6; US-04 AC1; US-05 AC1; US-08 AC2",
+      "category": "Integration",
+      "scenario": "Client -> Case -> Document data flows to every related screen",
+      "pre": "TC-003, TC-004, TC-005 executed (client, case, document created).",
+      "steps": [
+        "Open the client profile and check its Cases and Documents.",
+        "Open the case and check its Documents.",
+        "Open the Documents list and search for the title.",
+        "Run a global search for the tracking code."
+      ],
+      "data": "Client QA-Delacruz, Juan; case QA Collection of Sum of Money; document QA Demand Letter for Collection",
+      "expected": "The same client code, case code, tracking code and title appear consistently on the client profile, case page, Documents list and search result."
+    },
+    {
+      "id": "TC-045",
+      "us": "US-06, US-13, US-09",
+      "ac": "US-06 AC1; US-13 AC1, AC3; US-09 AC2",
+      "category": "Integration",
+      "scenario": "Tracking -> Notification -> Dashboard: a submission reaches the lawyer",
+      "pre": "Signed in as Staff (secretary@remitio.test); client from TC-003 exists.",
+      "steps": [
+        "As Staff, record document \"QA Integration Review\" for client QA-Delacruz, Juan (holder: self).",
+        "Start drafting, then Submit for review to Atty. Daniel Uy with a draft file.",
+        "Sign in as attorney@remitio.test and open Notifications (bell).",
+        "Click the review notification.",
+        "Check the document status/holder and the lawyer's Pending My Action / with-me list."
+      ],
+      "data": "Title: QA Integration Review; Type: Demand Letter; File: qa_draft_v1.docx; Lawyer: Atty. Daniel Uy",
+      "expected": "The bell lists a 'for your review' notification for the document; clicking it opens the same document (status For Review, with Atty. Daniel Uy) and marks it read; the document is in the lawyer's with-me list."
+    },
+    {
+      "id": "TC-046",
+      "us": "US-02, US-01, US-05, US-13",
+      "ac": "US-02 AC1; US-01 AC1; US-05 AC1; US-13 AC2",
+      "category": "Integration",
+      "scenario": "User account -> Sign-in -> Document assignment -> Notification",
+      "pre": "Signed in as Administrator. Account qa.paralegal@remitio.test does not exist.",
+      "steps": [
+        "Create Staff account QA Paralegal.",
+        "Record a document with holder QA Paralegal.",
+        "Sign in as QA Paralegal.",
+        "Check the bell and Documents with me."
+      ],
+      "data": "Name: QA Paralegal; Email: qa.paralegal@remitio.test; Pw: Qatest2026; Doc title: QA Assignment Notice",
+      "expected": "QA Paralegal signs in, receives a 'New document assigned to you' notification, and the document appears in their with-me list."
+    },
+    {
+      "id": "TC-047",
+      "us": "US-06, US-10, US-14",
+      "ac": "US-06 AC1; US-10 AC1; US-14 AC3",
+      "category": "Integration",
+      "scenario": "Movement -> Movements report -> Activity log",
+      "pre": "TC-006/TC-007 executed (movements recorded).",
+      "steps": [
+        "As Staff, open Reports > Document Movements and export CSV.",
+        "As Administrator, open Activity Log and filter/search the tracking code."
+      ],
+      "data": "Tracking code from TC-005",
+      "expected": "The movements report CSV contains the Forwarded movement of the document, and the activity log shows the movement with the user who did it."
+    },
+    {
+      "id": "TC-048",
+      "us": "US-01",
+      "ac": "AC1",
+      "category": "Regression",
+      "scenario": "Re-run TC-001 (sign-in) after the correction",
+      "pre": "Correction applied; same as TC-001.",
+      "steps": [
+        "Repeat TC-001 steps."
+      ],
+      "data": "Same as TC-001",
+      "expected": "Same as TC-001.",
+      "retest_of": "TC-001"
+    },
+    {
+      "id": "TC-049",
+      "us": "US-05",
+      "ac": "AC1",
+      "category": "Regression",
+      "scenario": "Re-run TC-005 (record document) after the correction",
+      "pre": "Correction applied; same as TC-005.",
+      "steps": [
+        "Repeat TC-005 steps with title 'QA Regression Demand Letter'."
+      ],
+      "data": "Same as TC-005 (new title)",
+      "expected": "Same as TC-005.",
+      "retest_of": "TC-005"
+    },
+    {
+      "id": "TC-050",
+      "us": "US-06",
+      "ac": "AC1, AC2",
+      "category": "Regression",
+      "scenario": "Re-run TC-007 (forward) after the correction",
+      "pre": "Correction applied; document from TC-049.",
+      "steps": [
+        "Repeat TC-007 steps on the TC-049 document."
+      ],
+      "data": "Same as TC-007",
+      "expected": "Same as TC-007.",
+      "retest_of": "TC-007"
+    },
+    {
+      "id": "TC-051",
+      "us": "US-04, US-12",
+      "ac": "US-04 AC1; US-12 AC1",
+      "category": "Regression",
+      "scenario": "Re-run TC-014 (archive a closed case) after the correction",
+      "pre": "Correction applied; a new Closed case with no documents.",
+      "steps": [
+        "Repeat TC-014 steps on a new closed case."
+      ],
+      "data": "Same as TC-014",
+      "expected": "Same as TC-014.",
+      "retest_of": "TC-014"
+    },
+    {
+      "id": "TC-052",
+      "us": "All",
+      "ac": "All",
+      "category": "Regression",
+      "scenario": "Full automated regression suite (PHPUnit, 151 tests) after the correction",
+      "pre": "Correction applied.",
+      "steps": [
+        "Run php artisan test."
+      ],
+      "data": "tests/Feature/*",
+      "expected": "All automated tests pass.",
+      "retest_of": "Automated suite baseline"
+    }
+  ]
+}

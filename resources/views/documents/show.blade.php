@@ -1,6 +1,7 @@
 <x-app-layout :title="$document->tracking_code">
     <x-page-header :title="$document->title" :back="route('documents.index')">
         <x-slot name="actions">
+            @include('documents._archive-actions')
             <x-button variant="secondary" :href="route('documents.edit', $document)" icon="pencil-square">Edit</x-button>
             @can('delete', $document)
                 <x-confirm-delete :action="route('documents.destroy', $document)"

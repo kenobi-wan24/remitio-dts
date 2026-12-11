@@ -1,0 +1,54 @@
+PANEL REVISIONS — PHASE A: ARCHIVE BUTTONS (documents and cases)
+=================================================================
+Install ON TOP of your current project (the Oct 11 code with Revision 2 Phases 1 and 2).
+
+1. Back up first:  backup-dts.bat
+
+2. MERGE-COPY everything in this zip into the project folder -> "Replace the files".
+   (Only changed and new files are in the zip; nothing is deleted.)
+
+3. Run:
+      php artisan migrate          (adds archived_at, archived_by, archive_location to legal_cases)
+      npm run build
+      php artisan optimize:clear
+      php artisan test             (expect 135 tests, all passing)
+
+   If one test named NotarialSearchTest "found by witness or the document's client" fails once,
+   run the tests again. It uses a random fake client name that can, rarely, contain "Mendoza".
+   It was already like that before this phase and has nothing to do with Archive.
+
+4. Follow TEST_CHECKLIST_PANEL_A_ARCHIVE.txt, then:
+      git add -A
+      git commit -m "feat: panel revisions phase A (archive and unarchive for documents and cases)"
+      git push
+
+To undo the database change:  php artisan migrate:rollback --step=1
+(archived cases go back to Closed first, so nothing breaks.)
+
+WHAT CHANGED
+- Documents: dedicated Archive button (Released documents) and Unarchive button (Archived documents,
+  lawyers only, reason required). New history step "Unarchived" (back to Released). The old Archive
+  option in the Update Tracking form still works and follows the same rules.
+- Cases: new status "Archived", set only by the Archive case button. A case must be Closed and have no
+  document still in process, and you enter where the case file is kept. Archived cases are read-only
+  until a lawyer unarchives them (back to Closed). Archived cases are not counted as active and are
+  not offered when recording a document.
+- Administration -> Permissions lists the two new rules.
+
+FILES
+New:      database/migrations/2026_10_20_000001_add_archive_to_legal_cases.php
+          resources/views/documents/_archive-actions.blade.php
+          resources/views/cases/_archive-actions.blade.php
+          tests/Feature/ArchiveTest.php (18 tests)
+Changed:  app/Enums/MovementAction.php, app/Enums/CaseStatus.php
+          app/Services/DocumentTracker.php
+          app/Http/Requests/StoreDocumentMovementRequest.php, StoreLegalCaseRequest.php, UpdateDocumentRequest.php
+          app/Http/Controllers/LegalCaseController.php, DocumentController.php, ReportController.php,
+          Admin/PermissionController.php
+          app/Models/LegalCase.php, app/Policies/LegalCasePolicy.php
+          routes/web.php
+          resources/views/documents/show.blade.php, documents/_movement-form.blade.php
+          resources/views/cases/show.blade.php, cases/_form.blade.php
+
+NOT IN THIS PHASE (comes later): Ref. No., confidentiality / case team, near real-time updates,
+and the update of SYSTEM_DESCRIPTION.md and the paper.

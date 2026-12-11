@@ -24,6 +24,7 @@ enum MovementAction: string
     case Finalized = 'finalized';
     case ReleasedToClient = 'released_to_client';
     case Archived = 'archived';
+    case Unarchived = 'unarchived';             // Panel A: a lawyer takes an archived document out of the archive (back to Released)
     case Forwarded = 'forwarded';           // "Hand over": holder changes, status doesn't
     case StatusCorrected = 'status_corrected'; // 11C: lawyer fixes a wrong click (reason required)
     case SentOut = 'sent_out';                 // R2: physical copy leaves the office (status unchanged)
@@ -51,6 +52,7 @@ enum MovementAction: string
             self::Finalized => 'Finalized',
             self::ReleasedToClient => 'Released to Client',
             self::Archived => 'Archived',
+            self::Unarchived => 'Unarchived',
             self::Forwarded => 'Handed Over',
             self::StatusCorrected => 'Status Corrected',
             self::SentOut => 'Sent Out of Office',
@@ -79,6 +81,7 @@ enum MovementAction: string
             self::Finalized => 'Finalize',
             self::ReleasedToClient => 'Release to client',
             self::Archived => 'Archive',
+            self::Unarchived => 'Unarchive',
             self::Forwarded => 'Hand over',
             self::StatusCorrected => 'Correct status',
             self::SentOut => 'Send out of office',
@@ -95,6 +98,7 @@ enum MovementAction: string
             self::Approved, self::ReleasedToClient => 'green',
             self::RevisionRequired, self::StatusCorrected => 'red',
             self::Signed => 'purple',
+            self::Unarchived => 'blue',
             self::Finalized, self::Forwarded => 'indigo',
             self::SentOut => 'amber',
             self::UrgencyChanged => 'red',
@@ -117,6 +121,7 @@ enum MovementAction: string
             self::Finalized => 'lock-closed',
             self::ReleasedToClient => 'arrow-up-tray',
             self::Archived => 'archive-box',
+            self::Unarchived => 'arrow-uturn-left',
             self::Forwarded => 'arrows-right-left',
             self::FiledInCourt => 'building-library',
             self::StatusCorrected => 'exclamation-triangle',
@@ -142,6 +147,7 @@ enum MovementAction: string
             self::Finalized => 'The content is final. It is ready for the lawyer\'s signature and seal.',
             self::ReleasedToClient => 'Given to the client or their representative.',
             self::Archived => 'The matter is done; store the office copy.',
+            self::Unarchived => 'Take the document out of the archive. It goes back to Released; give the reason.',
             self::Forwarded => 'Pass it to another person without changing the status.',
             self::StatusCorrected => 'Undo a wrong step: set the right status and give the reason.',
             self::SentOut => 'The physical copy is leaving the office (e.g. to court or to a client). The status stays the same.',
@@ -175,6 +181,6 @@ enum MovementAction: string
     /** Only the lawyer (Administrator) may take these steps. */
     public function isLawyerOnly(): bool
     {
-        return in_array($this, [self::Approved, self::RevisionRequired, self::StatusCorrected], true);
+        return in_array($this, [self::Approved, self::RevisionRequired, self::StatusCorrected, self::Unarchived], true);
     }
 }

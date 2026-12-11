@@ -32,7 +32,7 @@ class DocumentTracker
         'finalized' => [MovementAction::Signed],          // "Signed & Sealed"
         'signed_sealed' => [MovementAction::ReleasedToClient],
         'released' => [MovementAction::Archived, MovementAction::Received],
-        'archived' => [],
+        'archived' => [MovementAction::Unarchived],   // Panel A: lawyer only (hidden from staff by isLawyerOnly)
     ];
 
     /** R2: document columns when the physical copy is in the office. */
@@ -56,6 +56,7 @@ class DocumentTracker
         'signed' => DocumentStatus::SignedSealed,
         'released_to_client' => DocumentStatus::Released,
         'archived' => DocumentStatus::Archived,
+        'unarchived' => DocumentStatus::Released,
     ];
 
     /**
@@ -115,7 +116,7 @@ class DocumentTracker
      */
     public function record(Document $document, MovementAction $action, array $data, User $actor, ?UploadedFile $file = null): DocumentMovement
     {
-        return DB::transaction(function () use ($document, $action, $data, $actor, $file) {
+        $movement = DB::transaction(function () use ($document, $action, $data, $actor, $file) {
             // Lock the row so two people can't move the same document at the same instant
             $document = Document::query()->lockForUpdate()->findOrFail($document->id);
 
@@ -137,7 +138,7 @@ class DocumentTracker
                 MovementAction::Forwarded => (int) $data['to_user_id'],
                 MovementAction::SubmittedForReview, MovementAction::Resubmitted => (int) $data['lawyer_id'],
                 MovementAction::Approved, MovementAction::RevisionRequired => $this->sentToLawyerBy($document) ?? $fromHolder,
-                MovementAction::ReleasedToClient, MovementAction::Archived => null,
+                MovementAction::ReleasedToClient, MovementAction::Archived, MovementAction::Unarchived => null,
                 MovementAction::Received => $actor->id,
                 // R2: the responsible person doesn't change while the copy is out
                 MovementAction::SentOut, MovementAction::ReturnedToOffice => $fromHolder,
@@ -188,6 +189,7 @@ class DocumentTracker
                 'current_holder_id' => $toHolder,
                 'physical_location' => match (true) {
                     $action === MovementAction::ReleasedToClient,
+                    $action === MovementAction::Unarchived,
                     $action === MovementAction::StatusCorrected && $toStatus === DocumentStatus::Released => null,
                     $action === MovementAction::SentOut => $document->physical_location, // office spot kept for its return
                     default => $location ?? $document->physical_location,
@@ -213,6 +215,10 @@ class DocumentTracker
 
             return $movement;
         });
+
+        $this->notify($movement);
+
+        return $movement;
     }
 
     /**
@@ -223,7 +229,7 @@ class DocumentTracker
      */
     public function changePriority(Document $document, MovementAction $action, array $data, User $actor): DocumentMovement
     {
-        return DB::transaction(function () use ($document, $action, $data, $actor) {
+        $movement = DB::transaction(function () use ($document, $action, $data, $actor) {
             $document = Document::query()->lockForUpdate()->findOrFail($document->id);
             $reason = trim((string) ($data['reason'] ?? ''));
 
@@ -261,6 +267,20 @@ class DocumentTracker
 
             return $movement;
         });
+
+        $this->notify($movement);
+
+        return $movement;
+    }
+
+    /** Tell whoever needs to know. A notification problem (mail, queue) must never undo or block a movement. */
+    private function notify(DocumentMovement $movement): void
+    {
+        try {
+            app(DocumentNotifier::class)->movement($movement);
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 
     /** Flash message after a movement is saved. */
@@ -278,6 +298,7 @@ class DocumentTracker
             MovementAction::Finalized => 'Finalized. Waiting for the lawyer\'s signature and seal.',
             MovementAction::ReleasedToClient => 'Released to client. The document is now out of the office.',
             MovementAction::Archived => 'Document archived.',
+            MovementAction::Unarchived => 'Document unarchived. It is back to Released.',
             MovementAction::Received => "Received back. Now with {$to}.",
             MovementAction::Forwarded => "Handed over to {$to}.",
             MovementAction::StatusCorrected => "Status corrected to {$movement->to_status->label()}.",
@@ -293,9 +314,26 @@ class DocumentTracker
         return $document->movements()->whereIn('to_status', DocumentStatus::lawyerValues())->value('acted_by');
     }
 
-    /** Newest file on the document — new drafts become its next version. */
+    /**
+     * The draft that a new Submit / Resubmit becomes the next version of.
+     * The first submission starts its own file (v1). Later ones continue the file that was
+     * current at the previous submission, so supporting papers added through the Files card
+     * (which are "not for drafts") never become part of the draft's version chain.
+     */
     private function latestFile(Document $document): ?DocumentAttachment
     {
-        return DocumentAttachment::where('document_id', $document->id)->latest('id')->first();
+        $lastSubmission = $document->movements()
+            ->whereIn('action', [MovementAction::SubmittedForReview->value, MovementAction::Resubmitted->value])
+            ->latest('id')
+            ->first();
+
+        if (! $lastSubmission) {
+            return null;
+        }
+
+        return DocumentAttachment::where('document_id', $document->id)
+            ->where('created_at', '<=', $lastSubmission->created_at)
+            ->latest('id')
+            ->first();
     }
 }

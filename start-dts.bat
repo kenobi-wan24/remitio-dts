@@ -18,5 +18,8 @@ echo   KEEP THIS WINDOW OPEN while the system is in use.
 echo ============================================================
 echo.
 
+echo   Starting the notification sender (emails) in a second window...
+start "Remitio DTS - Notifications (keep open)" /min "%~dp0start-queue.bat"
+
 "%PHP%" artisan serve --host=0.0.0.0 --port=8000
 pause

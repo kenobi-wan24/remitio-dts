@@ -47,6 +47,17 @@
             @endif
         </div>
 
+        {{-- Notifications: the bell always works; this switches the emails on or off --}}
+        <label class="flex items-start gap-3 rounded-lg border border-gray-200 p-4">
+            <input type="hidden" name="notify_by_email" value="0">
+            <input type="checkbox" name="notify_by_email" value="1" @checked(old('notify_by_email', $user->notify_by_email))
+                class="mt-0.5 rounded border-gray-300 text-slate-800 shadow-sm focus:ring-slate-500">
+            <span>
+                <span class="block text-sm font-medium text-gray-800">{{ __('Email me about my documents') }}</span>
+                <span class="block text-xs text-gray-500">{{ __('Get an email when a document is handed to you, sent for review, approved or returned for revision. Notifications always appear under the bell.') }}</span>
+            </span>
+        </label>
+
         <div class="flex items-center gap-4">
             <x-primary-button>{{ __('Save') }}</x-primary-button>
 
