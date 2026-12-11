@@ -1,0 +1,468 @@
+{
+  "TC-001": {
+    "status": "Pass",
+    "evidence": [
+      "TC-001_a_login_filled",
+      "TC-001_b_dashboard"
+    ],
+    "actual": "Redirected to /dashboard; page shows user \"Atty. Carmela Reyes\" with role \"Administrator\".",
+    "executed_at": "12/11/2026, 10:25:03 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-017": {
+    "status": "Pass",
+    "evidence": [
+      "TC-017_wrong_password"
+    ],
+    "actual": "Stayed on /login; message shown: \"These credentials do not match our records.\".",
+    "executed_at": "12/11/2026, 10:25:05 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-018": {
+    "status": "Pass",
+    "evidence": [
+      "TC-018_a_browser_required",
+      "TC-018_b_server_required"
+    ],
+    "actual": "Browser blocked the submit (\"Please fill out this field.\"). With the browser check bypassed, the server returned to /login with: \"The email field is required. | The password field is required.\". Not signed in.",
+    "executed_at": "12/11/2026, 10:25:07 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-020": {
+    "status": "Pass",
+    "evidence": [
+      "TC-020_redirect_login"
+    ],
+    "actual": "Requested /documents; browser ended on /login; no document data displayed.",
+    "executed_at": "12/11/2026, 10:25:08 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-036": {
+    "status": "Pass",
+    "evidence": [
+      "TC-036_a_attempt5",
+      "TC-036_b_attempt6_blocked"
+    ],
+    "actual": "#1: These credentials do not match our records. ; #2: These credentials do not match our records. ; #3: These credentials do not match our records. ; #4: These credentials do not match our records. ; #5: These credentials do not match our records. ; #6: Too many login attempts. Please try again in 50 seconds.",
+    "executed_at": "12/11/2026, 10:25:21 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-002": {
+    "status": "Pass",
+    "evidence": [
+      "TC-002_a_form",
+      "TC-002_b_users_list",
+      "TC-002_c_new_user_dashboard"
+    ],
+    "actual": "After Create Account: /admin/users, message \"Account created for QA Staff Tester. Give them their password privately; they can change it under My Profile.\". Listed in Users: yes. New user signed in and reached /dashboard (top bar: \"QS QA Staff Tester Staff\").",
+    "executed_at": "12/11/2026, 10:25:29 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-021": {
+    "status": "Pass",
+    "evidence": [
+      "TC-021_duplicate_email"
+    ],
+    "actual": "Stayed on /admin/users/create with message \"The email has already been taken.\". \"QA Duplicate\" in user list: no.",
+    "executed_at": "12/11/2026, 10:25:34 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-037": {
+    "status": "Pass",
+    "evidence": [
+      "TC-037_a_7chars_rejected",
+      "TC-037_b_8chars_accepted"
+    ],
+    "actual": "7 chars: \"The password field must be at least 8 characters.\" (created: no). 8 chars: /admin/users, \"Account created for QA Pw Eight. Give them their password privately; they can change it under My Profile.\" (created: yes).",
+    "executed_at": "12/11/2026, 10:25:40 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-023": {
+    "status": "Pass",
+    "evidence": [
+      "TC-023_a_own_deactivate_disabled",
+      "TC-023_b_after_direct_request"
+    ],
+    "actual": "Deactivate button disabled on own account: true. Direct toggle request -> a 3xx redirect back to the user page; message after: \"You cannot deactivate your own account.\"; account still Active: true.",
+    "executed_at": "12/11/2026, 10:25:42 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-019": {
+    "status": "Pass",
+    "evidence": [
+      "TC-019_a_deactivated",
+      "TC-019_b_signin_refused"
+    ],
+    "actual": "Admin deactivated user #5 (\"QA Staff Tester has been deactivated and can no longer sign in.\"). Sign-in attempt ended on /login with message \"This account has been deactivated. Please contact the administrator.\".",
+    "executed_at": "12/11/2026, 10:25:47 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-022": {
+    "status": "Pass",
+    "evidence": [
+      "TC-022_staff_admin_users_403"
+    ],
+    "actual": "/admin/users -> HTTP 403; /admin/activity-logs -> HTTP 403; /admin/backups -> HTTP 403. Administration menu visible to Staff: no.",
+    "executed_at": "12/11/2026, 10:25:51 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-003": {
+    "status": "Pass",
+    "evidence": [
+      "TC-003_a_form",
+      "TC-003_b_client_profile"
+    ],
+    "actual": "Saved; opened /clients/26; client code shown: CL-2026-0026; message: \"Client CL-2026-0026 (Juan QA-Delacruz) has been added.\".",
+    "executed_at": "12/11/2026, 10:27:26 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-024": {
+    "status": "Pass",
+    "evidence": [
+      "TC-024_required_missing"
+    ],
+    "actual": "Browser check blocked submit: true (last_name: Please fill out this field.; civil_status: Please select an item in the list.; gender: Please select an item in the list.; contact_number: Please fill out this field.). Server: stayed on /clients/create; errors: \"The last name is required for individual clients. | Select the civil status. | Select the gender. | The contact number field is required.\". Client not saved.",
+    "executed_at": "12/11/2026, 10:27:28 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-025": {
+    "status": "Pass",
+    "evidence": [
+      "TC-025_duplicate_warning"
+    ],
+    "actual": "Returned to /clients/create with \"Possible duplicate client\" warning: true; existing client CL-2026-0026 listed in warning: true. Matching clients before/after: 1/1 (not saved).",
+    "executed_at": "12/11/2026, 10:27:32 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-026": {
+    "status": "Pass",
+    "evidence": [
+      "TC-026_contact_letters"
+    ],
+    "actual": "Stayed on /clients/create; error: \"Enter a valid phone number (digits, spaces, +, - and parentheses only).\". Client not saved.",
+    "executed_at": "12/11/2026, 10:27:34 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)",
+    "remarks": "The automated check first marked this Fail because it searched the message for the word \"contact\"; the screenshot shows the contact number field rejected with \"Enter a valid phone number...\" and the client was not saved, which matches the expected result."
+  },
+  "TC-038": {
+    "status": "Pass",
+    "evidence": [
+      "TC-038_6chars",
+      "TC-038_7chars",
+      "TC-038_30chars",
+      "TC-038_31chars"
+    ],
+    "actual": "6 chars: rejected - \"Enter a valid phone number (digits, spaces, +, - and parentheses only).\"; 7 chars: accepted (client saved); 30 chars: accepted (client saved); 31 chars: rejected - \"The contact number field must not be greater than 30 characters.\"",
+    "executed_at": "12/11/2026, 10:27:44 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-039": {
+    "status": "Pass",
+    "evidence": [
+      "TC-039_101chars",
+      "TC-039_100chars"
+    ],
+    "actual": "101 chars: rejected - \"The last name field must not be greater than 100 characters.\"; 100 chars: accepted (client saved). Note: the field has maxlength=100 so a user cannot type the 101st character in the browser; the 101-character value was sent with the browser limit bypassed.",
+    "executed_at": "12/11/2026, 10:27:49 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-004": {
+    "status": "Pass",
+    "evidence": [
+      "TC-004_a_form",
+      "TC-004_b_case_page"
+    ],
+    "actual": "Saved; opened /cases/33; case code RR-2026-0033; client shown on case page: QA-Delacruz, Juan; message \"Case RR-2026-0033 has been opened.\".",
+    "executed_at": "12/11/2026, 10:27:52 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-040": {
+    "status": "Pass",
+    "evidence": [
+      "TC-040_a_tomorrow",
+      "TC-040_b_today"
+    ],
+    "actual": "Tomorrow (2026-12-12): rejected - \"The date opened field must be a date before or equal to today.\" [browser also blocked: date_opened: Value must be 11/12/2026 or earlier.]. Today (2026-12-11): accepted, case saved (/cases/34).",
+    "executed_at": "12/11/2026, 10:27:57 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-041": {
+    "status": "Fail",
+    "evidence": [
+      "TC-041_a_closed_before",
+      "TC-041_b_closed_same_day"
+    ],
+    "actual": "Closed 2026-11-30 (before opened 2026-12-01): rejected - \"The date closed field must be a date after or equal to date opened.\". Closed 2026-12-01 (same day): accepted (/cases/35, HTTP 500).",
+    "executed_at": "12/11/2026, 10:28:06 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)",
+    "remarks": "Boundary rule works (before = rejected, same day = saved), but the saved Closed case cannot be displayed: GET /cases/35 returns HTTP 500 \"Route [cases.archive] not defined\". See DEF-001."
+  },
+  "TC-005": {
+    "status": "Pass",
+    "evidence": [
+      "TC-005_a_form",
+      "TC-005_b_document_page",
+      "TC-005_c_files"
+    ],
+    "actual": "Saved (/documents/69); message \"Document recorded. Tracking code: DOC-2026-00069\"; tracking code DOC-2026-00069; status \"Request In\"; currently with \"Jessa Mae Torres\"; qa_sample.pdf listed: true.",
+    "executed_at": "12/11/2026, 10:28:09 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-043": {
+    "status": "Pass",
+    "evidence": [
+      "TC-043_a_tomorrow",
+      "TC-043_b_today"
+    ],
+    "actual": "Tomorrow (2026-12-12): rejected - \"The date received field must be a date before or equal to today.\" [browser also blocked: date_received: Value must be 11/12/2026 or earlier.]. Today (2026-12-11): accepted, recorded (/documents/70).",
+    "executed_at": "12/11/2026, 10:28:15 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-028": {
+    "status": "Pass",
+    "evidence": [
+      "TC-028_duplicate_document"
+    ],
+    "actual": "After submit: /documents/create; duplicate warning shown: true; existing DOC-2026-00069 referenced: true; new document recorded: no.",
+    "executed_at": "12/11/2026, 10:28:18 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-027": {
+    "status": "Pass",
+    "evidence": [
+      "TC-027_txt_rejected"
+    ],
+    "actual": "Message: \"Allowed file types: PDF, Word, Excel, JPG, PNG. | This file does not look like a real PDF, Word, Excel, JPG or PNG file.\"; qa_notes.txt listed under files: false.",
+    "executed_at": "12/11/2026, 10:28:20 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-042": {
+    "status": "Pass",
+    "evidence": [
+      "TC-042_a_10240KB",
+      "TC-042_b_10241KB"
+    ],
+    "actual": "10,240 KB: message \"1 file uploaded.\", listed: true. 10,241 KB: message \"Each file must be 10 MB or smaller.\", listed: false.",
+    "executed_at": "12/11/2026, 10:28:27 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-006": {
+    "status": "Pass",
+    "evidence": [
+      "TC-006_history_drafting"
+    ],
+    "actual": "Message \"Drafting started.\". Status \"Request In\" -> \"Draft\". Tracking History newest entry: \"Tracking History (2) Drafting Started Latest Dec 11, 2026 · 02:30 PM (0 seconds ago) Request In Draft With Jessa Mae Torres QA - drafting started Logged by Jessa Mae Torres Request In Dec 11, 2026 · 02:28 PM (2 minutes ago) Request In Jessa Mae Torres Document\".",
+    "executed_at": "12/11/2026, 10:30:36 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-029": {
+    "status": "Pass",
+    "evidence": [
+      "TC-029_forward_no_receiver"
+    ],
+    "actual": "Error: \"Choose who has the document now. | Choose who has the document now.\". Currently With before/after: Jessa Mae Torres / Jessa Mae Torres (no movement recorded).",
+    "executed_at": "12/11/2026, 10:30:39 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-007": {
+    "status": "Pass",
+    "evidence": [
+      "TC-007_a_currently_with",
+      "TC-007_b_history"
+    ],
+    "actual": "Message \"Handed over to Rodel Navarro.\". Currently With: \"Rodel Navarro\". History newest entry: \"Tracking History (3) Handed Over Latest Dec 11, 2026 · 02:30 PM (1 second ago) Jessa Mae Torres Rodel Navarro QA - forwarded for encoding Logged by Jessa Mae Torres Drafting Started Dec 11, 2026 · 02:30 PM (6 seconds ago) Request In Draft With Jessa Mae Torres\".",
+    "executed_at": "12/11/2026, 10:30:42 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-008": {
+    "status": "Fail",
+    "evidence": [
+      "TC-008_a_for_review",
+      "TC-008_b_files_versions"
+    ],
+    "actual": "Message \"Sent to Atty. Daniel Uy for review.\". Status \"Review\"; Currently With \"Atty. Daniel Uy\" (correct). Files & Versions shows only 2 files: \"qa_draft_v1.docx v2 FINAL ... Show 1 previous version\" and \"qa_sample.pdf v1\". The draft was stored as v2 of qa_10240KB.pdf (the supporting paper uploaded in TC-042 through \"Add other files - Not for drafts\"); that supporting paper is now hidden as the draft's previous version (database: attachment #3 qa_draft_v1.docx version 2 in the version group of #2 qa_10240KB.pdf).",
+    "executed_at": "12/11/2026, 10:30:47 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)",
+    "remarks": "Status and holder updated correctly, but the draft was not stored as version 1 of its own file; it was attached as the next version of the newest unrelated attachment. See DEF-003."
+  },
+  "TC-030": {
+    "status": "Pass",
+    "evidence": [
+      "TC-030_staff_no_approve"
+    ],
+    "actual": "Approve option shown to Staff: false. Direct approve request -> 3xx redirect (validation refused, sent back). Status before/after: Review / Review.",
+    "executed_at": "12/11/2026, 10:30:49 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-009": {
+    "status": "Pass",
+    "evidence": [
+      "TC-009_a_approved",
+      "TC-009_b_history"
+    ],
+    "actual": "Message \"Approved. The approved version is now marked FINAL.\". Status \"Approved\". History newest entry: \"Tracking History (5) Approved Latest Dec 11, 2026 · 02:30 PM (0 seconds ago) Review Approved Atty. Daniel Uy Rodel Navarro Approved version: qa_draft_v1.docx (v2). Logged by Atty. Daniel Uy Submitted for Review Dec 11, 2\".",
+    "executed_at": "12/11/2026, 10:30:53 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-031": {
+    "status": "Pass",
+    "evidence": [
+      "TC-031_history_no_controls"
+    ],
+    "actual": "Edit/Delete controls in Tracking History: none. DELETE movement -> HTTP 404; PATCH movement -> HTTP 404. History before/after: 5 entries, identical: true.",
+    "remarks": "Re-executed: the first run compared the history text including relative times (\"2 seconds ago\"), which change between reads, and reported \"unchanged: false\". The re-run ignores the relative times.",
+    "executed_at": "12/11/2026, 10:32:50 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-032": {
+    "status": "Pass",
+    "evidence": [
+      "TC-032_staff_no_delete"
+    ],
+    "actual": "Delete button shown to Staff: false. Direct DELETE -> HTTP 403. Document page afterwards -> HTTP 200 (document remains).",
+    "executed_at": "12/11/2026, 10:31:02 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-010": {
+    "status": "Pass",
+    "evidence": [
+      "TC-010_exact_code"
+    ],
+    "actual": "Searched \"DOC-2026-00069\" -> browser opened /documents/69 (DOC-2026-00069 · Remitio Law Office DTS).",
+    "executed_at": "12/11/2026, 10:31:04 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-011": {
+    "status": "Pass",
+    "evidence": [
+      "TC-011_keyword"
+    ],
+    "actual": "Results page /search; contains client CL-2026-0026: true; case RR-2026-0033: true; document DOC-2026-00069: true.",
+    "executed_at": "12/11/2026, 10:31:06 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-035": {
+    "status": "Pass",
+    "evidence": [
+      "TC-035_no_match"
+    ],
+    "actual": "Results page shows: \"No results for “zzqx-no-such-record”\".",
+    "executed_at": "12/11/2026, 10:31:07 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-012": {
+    "status": "Pass",
+    "evidence": [
+      "TC-012_a_documents_report",
+      "TC-012_documents_report.csv"
+    ],
+    "actual": "Export returned text/csv; charset=UTF-8, attachment; filename=documents-report-2026-12-11.csv; 3 data rows; header: \"\"Tracking Code\",\"Date Requested In\",Title,Type,Client,Case,Status,With,Location,\"Notarial Reference\",Urgency,\"On Hold\"\"; contains DOC-2026-00069: true.",
+    "executed_at": "12/11/2026, 10:31:08 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-016": {
+    "status": "Fail",
+    "evidence": [
+      "TC-016_a_dashboard",
+      "TC-016_b_with_me_list"
+    ],
+    "actual": "Dashboard cards - Active Cases: 31; Documents In Process: 56; Overdue: NOT shown; Pending My Action: 25; Awaiting Review: 11. Documents with me list total: 25. Pending My Action (25) equals with-me total: true.",
+    "executed_at": "12/11/2026, 10:31:10 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)",
+    "remarks": "\"Pending My Action\" (25) matches the with-me list (25), so AC2 passes, but AC1 fails: there is no Overdue documents figure on the dashboard (the deadline feature is off by default, DTS_DEADLINES=false). The automated check first passed this because it matched the word \"overdue\" in the priority-queue help text; corrected after reviewing the screenshot. See DEF-004."
+  },
+  "TC-013": {
+    "status": "Pass",
+    "evidence": [
+      "TC-013_a_in_deleted_list",
+      "TC-013_b_restored"
+    ],
+    "actual": "Delete: \"Document DOC-2026-00071 was moved to Deleted records.\"; in Documents list: false; in deleted records: true. Restore: \"Document DOC-2026-00071 has been restored.\"; back in Documents list: true.",
+    "executed_at": "12/11/2026, 10:31:19 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-014": {
+    "status": "Fail",
+    "evidence": [
+      "TC-014_closed_case_page"
+    ],
+    "actual": "Opening the Closed case (/cases/35) returned HTTP 500: \"Route [cases.archive] not defined\". The Archive case button could not be reached, so the case could not be archived.",
+    "executed_at": "12/11/2026, 10:31:25 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-033": {
+    "status": "Blocked",
+    "evidence": [
+      "TC-033_open_case_no_archive"
+    ],
+    "actual": "Open case page HTTP 200; Archive case button shown: false. Direct archive request -> HTTP 404 (the archive address does not exist). Case still Open.",
+    "remarks": "The archive feature itself is missing (DEF-001), so the rule \"a case that is not Closed cannot be archived\" cannot be verified; the refusal comes from the missing route, not from the rule. Re-test after DEF-001 is corrected.",
+    "executed_at": "12/11/2026, 10:31:26 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-015": {
+    "status": "Pass",
+    "evidence": [
+      "TC-015_backup_created"
+    ],
+    "actual": "Message \"Backup created: remitio-dts-backup-2026-12-11_143129-manual.zip. Download it and keep a copy outside this computer (USB drive or cloud).\". New backup listed: remitio-dts-backup-2026-12-11_143129-manual.zip.",
+    "executed_at": "12/11/2026, 10:31:32 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-034": {
+    "status": "Pass",
+    "evidence": [
+      "TC-034_a_wrong_word",
+      "TC-034_b_refused"
+    ],
+    "actual": "Stayed on /admin/backups; message \"Type RESTORE in capital letters to confirm.\". Still signed in; document count before/after: 71/71.",
+    "executed_at": "12/11/2026, 10:31:35 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-044": {
+    "status": "Pass",
+    "evidence": [
+      "TC-044_a_client_profile",
+      "TC-044_b_case_page",
+      "TC-044_c_documents_list",
+      "TC-044_d_search_opens_document"
+    ],
+    "actual": "Client profile: client CL-2026-0026 true, case RR-2026-0033 true, document DOC-2026-00069 true. Case page: case RR-2026-0033 true, client true, document DOC-2026-00069 true. Documents list: DOC-2026-00069 true, title true, case true. Search DOC-2026-00069: opened /documents/69, title true, client true, case true.",
+    "executed_at": "12/11/2026, 10:32:56 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-045": {
+    "status": "Pass",
+    "evidence": [
+      "TC-045_a_staff_submitted",
+      "TC-045_b_lawyer_notifications",
+      "TC-045_c_opened_from_notification",
+      "TC-045_d_lawyer_with_me"
+    ],
+    "actual": "Staff recorded DOC-2026-00072 and submitted it (Review / with Atty. Daniel Uy). Lawyer unread count before opening: {\"count\":2}. Notification shown: \"For your review · DOC-2026-00072 Jessa Mae Torres sent this document to you for review. QA Integration Review · Juan QA-Delacruz · Review 4 seconds ago\". Clicking it opened /documents/72 (status Review, with Atty. Daniel Uy). Unread count after: {\"count\":1}. Document in lawyer's with-me list: true.",
+    "executed_at": "12/11/2026, 10:33:09 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-046": {
+    "status": "Pass",
+    "evidence": [
+      "TC-046_a_assign_to_new_user",
+      "TC-046_b_new_user_notification",
+      "TC-046_c_new_user_with_me"
+    ],
+    "actual": "Account: \"Account created for QA Paralegal. Give them their password privately; they can change it under My Profile.\". Admin recorded DOC-2026-00073 with holder QA Paralegal (user #7). QA Paralegal signed in -> /dashboard. Notification: \"New document assigned to you · DOC-2026-00073 Atty. Carmela Reyes recorded this document and assigned it to you. QA Assignment Notice · Juan QA-Delacruz · Reque\". Document in their with-me list: true.",
+    "executed_at": "12/11/2026, 10:33:20 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-047": {
+    "status": "Pass",
+    "evidence": [
+      "TC-047_a_movements_report",
+      "TC-047_movements_report.csv",
+      "TC-047_b_activity_log"
+    ],
+    "actual": "Movements CSV rows for DOC-2026-00069: 5; handed-over row: \"\"2026-12-11 14:30\",DOC-2026-00069,\"QA Demand Letter for Collection\",\"Handed Over\",Draft,Draft,\"Jessa Mae Torres\",\"Rodel Navarro\",,\"QA - forwarded for encoding\",\"Jessa Mae Torres\"\". Activity log (admin) line for DOC-2026-00069: \"Approved: document DOC-2026-00069\".",
+    "executed_at": "12/11/2026, 10:33:26 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  }
+}

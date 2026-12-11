@@ -22,6 +22,7 @@ class User extends Authenticatable
         'password',
         'role',
         'is_active',
+        'notify_by_email',
         'notarial_commission_no',
         'commission_expires_on',
         'notary_office_address',
@@ -39,6 +40,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'role' => UserRole::class,
             'is_active' => 'boolean',
+            'notify_by_email' => 'boolean',
             'commission_expires_on' => 'date',
         ];
     }
@@ -59,6 +61,21 @@ class User extends Authenticatable
     public function isStaff(): bool
     {
         return $this->role === UserRole::Staff;
+    }
+
+    /**
+     * Notifications: may we email this person? They must want emails and have an address that can
+     * actually receive mail (the demo accounts use .test addresses, which never can).
+     */
+    public function canReceiveEmail(): bool
+    {
+        if ($this->notify_by_email === false || blank($this->email)) {
+            return false;
+        }
+
+        $domain = strtolower((string) substr(strrchr($this->email, '@') ?: '', 1));
+
+        return $domain !== '' && ! preg_match('/\.(test|example|invalid|local|localhost)$/', $domain);
     }
 
     // ── Scopes ──────────────────────────────────────────────

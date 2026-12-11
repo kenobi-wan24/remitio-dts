@@ -1,0 +1,205 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\AccessControlTest
+  ✓ guests are sent to the login page                                                                            0.51s  
+  ✓ public registration is disabled                                                                              0.04s  
+  ✓ staff cannot open administrator pages                                                                        0.08s  
+  ✓ administrators can open administrator pages                                                                  0.40s  
+  ✓ deactivated accounts cannot sign in                                                                          0.04s  
+  ✓ staff cannot delete clients                                                                                  0.03s  
+  ✓ an admin cannot deactivate their own account                                                                 0.02s  
+
+   PASS  Tests\Feature\ArchiveTest
+  ✓ a released document page has an archive button but other statuses do not                                     0.17s  
+  ✓ archiving needs a location and keeps a history row                                                           0.05s  
+  ✓ only a lawyer can unarchive and the reason is required                                                       0.04s  
+  ✓ an archived document shows unarchive to lawyers only                                                         0.10s  
+  ✓ the history shows archive and unarchive steps                                                                0.11s  
+  ✓ the archived tab lists only archived documents                                                               0.09s  
+  ✓ a closed case with nothing in process can be archived                                                        0.06s  
+  ✓ archiving a case needs a location                                                                            0.04s  
+  ✓ a case that is not closed cannot be archived                                                                 0.02s  
+  ✓ a case with a document still in process cannot be archived                                                   0.03s  
+  ✓ a confidential document in process still blocks archiving even if staff cannot see it                        0.04s  
+  ✓ an archived case is not active and shows under the archived tab                                              0.07s  
+  ✓ only a lawyer can unarchive a case                                                                           0.04s  
+  ✓ an archived case is read only until it is unarchived                                                         0.08s  
+  ✓ archived is never a choice in the case form                                                                  0.08s  
+  ✓ new documents cannot be filed under an archived case                                                         0.04s  
+  ✓ the permissions page lists archive and unarchive                                                             0.08s  
+
+   PASS  Tests\Feature\Auth\AuthenticationTest
+  ✓ login screen can be rendered                                                                                 0.06s  
+  ✓ users can authenticate using the login screen                                                                0.03s  
+  ✓ users can not authenticate with invalid password                                                             0.23s  
+  ✓ users can logout                                                                                             0.05s  
+
+   PASS  Tests\Feature\Auth\EmailVerificationTest
+  ✓ email verification screen can be rendered                                                                    0.04s  
+  ✓ email can be verified                                                                                        0.03s  
+  ✓ email is not verified with invalid hash                                                                      0.02s  
+
+   PASS  Tests\Feature\Auth\PasswordConfirmationTest
+  ✓ confirm password screen can be rendered                                                                      0.06s  
+  ✓ password can be confirmed                                                                                    0.05s  
+  ✓ password is not confirmed with invalid password                                                              0.25s  
+
+   PASS  Tests\Feature\Auth\PasswordResetTest
+  ✓ reset password link screen can be rendered                                                                   0.03s  
+  ✓ reset password link can be requested                                                                         0.23s  
+  ✓ reset password screen can be rendered                                                                        0.25s  
+  ✓ password can be reset with valid token                                                                       0.25s  
+
+   PASS  Tests\Feature\Auth\PasswordUpdateTest
+  ✓ password can be updated                                                                                      0.03s  
+  ✓ correct password must be provided to update password                                                         0.02s  
+
+   PASS  Tests\Feature\BackupRestoreTest
+  ✓ an administrator can create a backup                                                                         0.08s  
+  ✓ restoring brings back deleted records and signs everyone out                                                 0.08s  
+  ✓ restore requires typing restore and the correct password                                                     0.07s  
+
+   PASS  Tests\Feature\ClientIdTest
+  ✓ staff can add a valid id with a scan                                                                         0.06s  
+  ✓ viewing a scan requires sign in and is logged                                                                0.07s  
+  ✓ only the person who added it or an admin can remove an id                                                    0.07s  
+
+   PASS  Tests\Feature\ClientProfileTest
+  ✓ an individual is saved with the new name and status fields                                                   0.05s  
+  ✓ civil status and gender are required for individuals                                                         0.04s  
+  ✓ a married client must have spouse details                                                                    0.05s  
+  ✓ spouse details are cleared when the client is not married                                                    0.04s  
+  ✓ an optional id can be added while creating a client                                                          0.05s  
+  ✓ id type and number must be given together                                                                    0.03s  
+  ✓ a company needs business name and representative                                                             0.05s  
+  ✓ a bad tin is rejected                                                                                        0.04s  
+  ✓ the same tin is flagged as a possible duplicate                                                              0.04s  
+  ✓ a walk in client needs a valid id but not contact details                                                    0.07s  
+  ✓ a walk in client cannot have a case                                                                          0.07s  
+  ✓ a client with cases cannot be changed to walk in                                                             0.03s  
+  ✓ the clients list can be filtered to walk ins                                                                 0.05s  
+  ✓ the client page shows each documents case and an add document button                                         0.08s  
+  ✓ the add document link preselects the client                                                                  0.08s  
+  ✓ the new client form offers the new fields                                                                    0.08s  
+  ✓ the edit form shows the saved values                                                                         0.06s  
+  ✓ the client page shows spouse and company details                                                             0.10s  
+
+   PASS  Tests\Feature\CorrectStatusTest
+  ✓ the lawyer can correct a wrong status with a reason                                                          0.05s  
+  ✓ a reason is required                                                                                         0.04s  
+  ✓ staff cannot correct a status                                                                                0.03s  
+  ✓ an archived document can still be corrected by the lawyer                                                    0.03s  
+
+   PASS  Tests\Feature\DashboardKpiTest
+  ✓ the numbers reconcile in process plus completed equals all documents                                         0.09s  
+  ✓ professional wording is used and not repeated                                                                0.10s  
+  ✓ the action queue groups my documents by the action they need                                                 0.07s  
+  ✓ dashboard links open matching document lists                                                                 0.19s  
+  ✓ deleted records replace the trash wording                                                                    0.11s  
+
+   PASS  Tests\Feature\DocumentTrackingTest
+  ✓ a new request is received with a tracking code                                                               0.04s  
+  ✓ the full flow from request to archive                                                                        0.37s  
+  ✓ steps cannot be skipped                                                                                      0.06s  
+  ✓ only the lawyer can approve or request revision                                                              0.08s  
+  ✓ required inputs for each step                                                                                0.10s  
+  ✓ hand over changes the holder but not the status                                                              0.10s  
+  ✓ movements cannot be edited or deleted                                                                        2.63s  
+
+   PASS  Tests\Feature\DuplicatePreventionTest
+  ✓ a possible duplicate client is stopped with a warning                                                        0.03s  
+  ✓ the user can confirm it is a different client                                                                0.02s  
+  ✓ client codes are generated automatically                                                                     0.02s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the home page redirects to the dashboard                                                                     0.02s  
+
+   PASS  Tests\Feature\FileVersioningTest
+  ✓ the files card adds separate files not versions                                                              0.04s  
+  ✓ disallowed file types are rejected                                                                           0.04s  
+  ✓ the separate mark final button is gone                                                                       0.02s  
+  ✓ staff cannot delete a final version even if they uploaded it                                                 0.05s  
+  ✓ files cannot be downloaded without signing in                                                                0.04s  
+
+   PASS  Tests\Feature\NotarialRegisterTest
+  ✓ an entry can be added once the document is approved and does not change its status                           0.05s  
+  ✓ each notary keeps their own numbering                                                                        0.04s  
+  ✓ an entry needs the book columns                                                                              0.03s  
+  ✓ an entry cannot be added before approval                                                                     0.03s  
+  ✓ the same doc no cannot repeat in a book and series                                                           0.05s  
+  ✓ only administrators can correct an entry                                                                     0.05s  
+  ✓ the register lists and finds entries                                                                         0.16s  
+
+   PASS  Tests\Feature\NotarialSearchTest
+  ✓ entries are found by part of a principals name ignoring case                                                 0.13s  
+  ✓ names with n tilde are found                                                                                 0.07s  
+  ✓ entries are found by witness or the documents client                                                         0.12s  
+  ✓ entries can be filtered by instrument type and notarized date                                                0.16s  
+
+   PASS  Tests\Feature\NotificationTest
+  ✓ the lawyer is notified when a draft is sent for review                                                       0.10s  
+  ✓ the drafter is notified of approval and of a revision request                                                0.11s  
+  ✓ handing a document over notifies the new holder only                                                         0.04s  
+  ✓ nobody is notified about their own action                                                                    0.04s  
+  ✓ a new document assigned to someone else notifies them                                                        0.03s  
+  ✓ demo addresses and opted out users get the bell but no email                                                 0.02s  
+  ✓ the email names the document and links to it                                                                 0.07s  
+  ✓ a confidential document is not announced to people who cannot open it                                        0.04s  
+  ✓ confidential details are left out of the message                                                             0.07s  
+  ✓ a notification problem never blocks the movement                                                             0.08s  
+  ✓ putting a document on hold tells its holder                                                                  0.05s  
+  ✓ the bell counts lists opens and clears notifications                                                         0.11s  
+  ✓ mark all as read                                                                                             0.11s  
+  ✓ nobody can open someone elses notification                                                                   0.10s  
+  ✓ the bell shows in the top bar with the unread count                                                          0.12s  
+  ✓ the profile can switch emails off and on                                                                     0.04s  
+
+   PASS  Tests\Feature\OutOfOfficeTest
+  ✓ sending out records where it went without changing the status                                                0.05s  
+  ✓ destination purpose and carrier are required                                                                 0.04s  
+  ✓ while out the next step waits until it is back                                                               0.05s  
+  ✓ returning clears the out state and logs where it is kept                                                     0.04s  
+  ✓ out of office documents are listed on the dashboard and document list                                        0.16s  
+  ✓ released or archived documents cannot be sent out                                                            0.04s  
+
+   PASS  Tests\Feature\PartiesTest
+  ✓ a deed needs at least two parties                                                                            0.03s  
+  ✓ a deed with two parties is recorded and found by either party                                                0.09s  
+  ✓ the same client cannot be listed twice                                                                       0.03s  
+  ✓ other document types need no extra parties                                                                   0.05s  
+  ✓ a client who is a party cannot be deleted                                                                    0.05s  
+
+   PASS  Tests\Feature\PriorityTest
+  ✓ a lawyer changes urgency with a reason and it is kept in the history                                         0.06s  
+  ✓ staff cannot change urgency and a reason is always required                                                  0.05s  
+  ✓ case urgency is set by lawyers and new documents start with it                                               0.04s  
+  ✓ on hold needs a reason and resuming clears it                                                                0.04s  
+  ✓ released documents cannot be put on hold                                                                     1.35s  
+  ✓ the queue groups by priority and sorts by urgency then waiting time                                          0.09s  
+  ✓ my documents list sorts by priority by default                                                               0.07s  
+  ✓ deadlines are ignored while turned off                                                                       0.07s  
+  ✓ when turned on deadlines drive the priority groups                                                           0.09s  
+
+   PASS  Tests\Feature\ProfileTest
+  ✓ profile page is displayed                                                                                    0.06s  
+  ✓ profile information can be updated                                                                           0.03s  
+  ✓ email verification status is unchanged when the email address is unchanged                                   0.02s  
+  ✓ users cannot delete their own account                                                                        1.12s  
+
+   PASS  Tests\Feature\RoleAccessTest
+  ✓ a lawyer has lawyer duties but no administrator tools                                                        0.12s  
+  ✓ staff cannot approve or mark records confidential                                                            0.09s  
+  ✓ unassigned staff cannot open a confidential document by any url                                              0.07s  
+  ✓ assigned people and the admin can open it and the opening is logged                                          0.25s  
+  ✓ ordinary documents stay open to all staff in open mode                                                       0.15s  
+  ✓ confidential documents are left out of every list for unassigned staff                                       0.45s  
+  ✓ a confidential case hides its documents except from its handling lawyer                                      0.21s  
+  ✓ staff cannot file a document under a case they cannot see                                                    0.04s  
+  ✓ the notarial register keeps every entry but does not link to restricted documents                            0.05s  
+  ✓ assigned mode limits lawyers and staff to their own records                                                  0.12s  
+
+  Tests:    151 passed (634 assertions)
+  Duration: 17.57s
+

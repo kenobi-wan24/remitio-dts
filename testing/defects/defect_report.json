@@ -1,0 +1,88 @@
+{
+  "_note": "Defects found during execution round 1 (2026-12-11) on the working copy of branch revision-2 (commit 1750f8d + uncommitted Revision 2 notification changes). Only defects backed by an observed failure are listed.",
+  "defects": [
+    {
+      "id": "DEF-001",
+      "tc": [
+        "TC-014",
+        "TC-041",
+        "TC-033 (Blocked)",
+        "Automated: ArchiveTest x11, RoleAccessTest (intermittent)"
+      ],
+      "title": "Case archive / unarchive removed; opening any Closed case crashes (HTTP 500)",
+      "description": "The uncommitted Revision 2 (notifications) changes removed the Panel A archive feature: the routes cases.archive and cases.unarchive were deleted from routes/web.php, the document 'Unarchive' step was removed from DocumentTracker, and the rule that hides archived cases from the Record Document form was removed from DocumentController::formOptions(). The case page view still calls route('cases.archive'), so every Closed case page fails.",
+      "steps": [
+        "Sign in as secretary@remitio.test.",
+        "Open a case with status Closed (e.g. create one with status Closed).",
+        "Observe the page."
+      ],
+      "expected": "The Closed case page opens and shows the 'Archive case' button; the case can be archived with a location (US-12 AC1).",
+      "actual": "HTTP 500 Internal Server Error: \"Route [cases.archive] not defined.\" (resources/views/cases/_archive-actions.blade.php:45). Archiving is impossible; 11-12 automated tests fail with RouteNotFoundException.",
+      "severity": "High",
+      "fix": "Re-apply the Panel A lines from commit 1750f8d while keeping the new notification code: (1) add back the two routes PATCH /cases/{legal_case}/archive and /unarchive in routes/web.php; (2) restore 'archived' => [MovementAction::Unarchived], the 'unarchived' => Released result, the Unarchived holder/location handling and success message in DocumentTracker; (3) restore the archived-case filter in DocumentController::formOptions(). Retest TC-014, TC-041, TC-033 and run the full automated suite.",
+      "status": "Fixed and verified",
+      "correction": "routes/web.php (2 routes restored); app/Services/DocumentTracker.php (Unarchived step restored); app/Http/Controllers/DocumentController.php (archived-case filter restored)",
+      "retest": "Re-test: TC-014 Pass, TC-041 Pass, TC-033 Pass; regression TC-051 Pass; automated ArchiveTest 11/11 pass."
+    },
+    {
+      "id": "DEF-002",
+      "tc": [
+        "Automated: DashboardKpiTest > deleted records replace the trash wording"
+      ],
+      "title": "Inconsistent wording: Documents page says 'Removed records', Cases page says 'Deleted records'",
+      "description": "The admin button that opens deleted documents is labelled 'Removed records' on the Documents page, while the Cases page and the confirmation messages ('moved to Deleted records') use 'Deleted records'. The project's own automated test expects 'Deleted records'.",
+      "steps": [
+        "Sign in as admin@remitio.test.",
+        "Open Documents and look at the button beside 'Record Document'.",
+        "Open Cases and compare."
+      ],
+      "expected": "The same label 'Deleted records' is used everywhere (matching the delete confirmation message).",
+      "actual": "Documents page: 'Removed records'; Cases page: 'Deleted records'. Automated test fails: expected to see 'Deleted records'.",
+      "severity": "Low",
+      "fix": "Change the label in resources/views/documents/index.blade.php line 11 from 'Removed records' to 'Deleted records'.",
+      "status": "Fixed and verified",
+      "correction": "resources/views/documents/index.blade.php (button label and page title now say Deleted)",
+      "retest": "Automated DashboardKpiTest passes; TC-013 delete/restore flow unaffected (TC-052 151/151)."
+    },
+    {
+      "id": "DEF-003",
+      "tc": [
+        "TC-008"
+      ],
+      "title": "A draft submitted for review is saved as a new version of an unrelated supporting file",
+      "description": "When a document already has supporting files (uploaded through 'Add other files - Not for drafts'), Submit for Review stores the draft as the next version of the newest attachment of any kind. The supporting file is then hidden under 'Show previous version' and the draft gets the wrong version number.",
+      "steps": [
+        "Record a document with a PDF attachment.",
+        "Upload another supporting PDF under 'Add other files'.",
+        "Start drafting, then Submit for review with a .docx draft.",
+        "Look at Files & Versions."
+      ],
+      "expected": "The draft is listed as its own file (version 1, or the next version of the previous draft); supporting files stay listed separately (US-07 AC1).",
+      "actual": "Draft qa_draft_v1.docx is shown as 'v2' with '1 previous version'; the supporting file qa_10240KB.pdf is no longer listed and is only visible as the draft's previous version (DB: attachment #3 is version 2 in the version group of #2).",
+      "severity": "Medium",
+      "fix": "In DocumentTracker::latestFile() (app/Services/DocumentTracker.php:315) return the newest file of the draft's own version chain - the file from the last Submit/Resubmit movement - instead of the newest attachment of any kind; when there is none, store the draft as a new file (v1).",
+      "status": "Fixed and verified",
+      "correction": "app/Services/DocumentTracker.php latestFile(): first submission starts its own file (v1); later submissions continue the draft that was current at the previous submission",
+      "retest": "Re-test TC-008 Pass (draft v1, supporting files listed separately); resubmit becomes v2 of the draft; DocumentTrackingTest/FileVersioningTest pass."
+    },
+    {
+      "id": "DEF-004",
+      "tc": [
+        "TC-016"
+      ],
+      "title": "Dashboard has no 'Overdue documents' figure required by US-09 / Chapter 3",
+      "description": "Chapter 3 requires the dashboard to show overdue documents. The current dashboard shows Active Cases, Documents In Process, Awaiting Review and Pending My Action, but no overdue figure, because due dates (DTS_DEADLINES) are switched off by default since revision R4.",
+      "steps": [
+        "Sign in as secretary@remitio.test.",
+        "Open the Dashboard."
+      ],
+      "expected": "The dashboard shows active cases, documents in process, overdue documents and documents held by the user (US-09 AC1).",
+      "actual": "Cards shown: Active Cases 31, Documents In Process 56, Awaiting Review 11, Pending My Action 25. No overdue figure.",
+      "severity": "Low",
+      "fix": "Requirement decision, not a code change: either (a) the firm/adviser approves deadlines, set DTS_DEADLINES=true and show the Overdue card, or (b) record the R4 revision in Chapter 3 / US-09 so that 'overdue' is replaced by 'Awaiting Review' and 'Pending My Action'.",
+      "status": "Open - needs a requirement decision",
+      "correction": "No code change (outside the authorized corrections)",
+      "retest": "TC-016 remains Fail."
+    }
+  ]
+}

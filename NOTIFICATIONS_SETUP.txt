@@ -1,0 +1,56 @@
+REMITIO DTS - NOTIFICATIONS (BELL + GMAIL)
+
+WHAT HAPPENS
+  When a document is handed to someone, sent for review, approved, returned for revision,
+  finalized, signed & sealed, released, archived, put on hold, or recorded and assigned to them,
+  that person gets:
+    - a notification under the bell (top bar; the number updates about every 30 seconds)
+    - an email (if they have a real email address and have not switched emails off)
+  The person who made the change is never notified about their own action.
+  Confidential documents: the email shows only the document code ("Confidential document" as the title,
+  no client, no notes). Nobody is notified about a document they are not allowed to open.
+  Notification problems (no internet, Gmail down) never stop a document from being saved.
+
+ONE-TIME SETUP (the computer that runs the system)
+1. .env  (use your own Gmail address + a Google App Password; never share or commit it)
+     MAIL_MAILER=smtp
+     MAIL_SCHEME=smtp
+     MAIL_HOST=smtp.gmail.com
+     MAIL_PORT=587
+     MAIL_USERNAME=your.system.account@gmail.com
+     MAIL_PASSWORD=your16letterapppassword
+     MAIL_FROM_ADDRESS=your.system.account@gmail.com
+     MAIL_FROM_NAME="Remitio DTS"
+     QUEUE_CONNECTION=database
+     APP_URL=http://localhost:8000
+   APP_URL is used for the "Open document" button in the email. On the office computer use its
+   address that the other PCs use, e.g. APP_URL=http://192.168.1.10:8000
+2. php artisan migrate
+3. php artisan config:clear
+4. Give each user a real email: Administration > Users > Edit (demo addresses ending in .test
+   never receive email; they only get the bell).
+5. Start the system with start-dts.bat. It also opens a minimized window "Notifications" (start-queue.bat).
+   KEEP THAT WINDOW OPEN, or emails will wait until it is running again.
+
+WHILE DEVELOPING (without start-dts.bat)
+   Terminal 1:  php artisan serve
+   Terminal 2:  php artisan queue:work
+   After changing code or .env, stop Terminal 2 (Ctrl+C) and start it again, or run: php artisan queue:restart
+
+EACH PERSON CAN SWITCH EMAILS OFF
+   My Profile > "Email me about my documents". The bell keeps working either way.
+
+TROUBLESHOOTING
+  No email arrives
+    - Is the Notifications window (start-queue.bat / queue:work) running?
+    - Check Spam. Check the user's email is real (not .test) and the profile box is ticked.
+    - php artisan queue:failed        (lists emails that failed; the reason is shown)
+    - php artisan queue:retry all     (tries the failed ones again)
+    - php artisan config:clear        (after any .env change)
+  "Username and Password not accepted"
+    - Use the 16-letter Google App Password (no spaces), with 2-Step Verification ON for that Google account.
+  Emails are slow to send / you do not want a second window
+    - Set QUEUE_CONNECTION=sync. Emails are then sent while the page saves (a few seconds slower) and no
+      Notifications window is needed. If Gmail is down the email is skipped (the bell still works).
+  Gmail limit
+    - A normal Gmail account can send about 500 emails a day; 3 users will not come close.

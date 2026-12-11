@@ -9,6 +9,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DocumentMovementController;
 use App\Http\Controllers\LegalCaseController;
 use App\Http\Controllers\NotarialEntryController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SearchController;
@@ -23,6 +24,12 @@ Route::middleware(['auth', 'record.access'])->group(function () {
     // Profile (account self-deletion removed on purpose — users are deactivated, not deleted)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    // ── Notifications (the bell; emails are sent when a document is handed over or changes) ──
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/count', [NotificationController::class, 'count'])->name('notifications.count');
+    Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::get('/notifications/{notification}/open', [NotificationController::class, 'open'])->name('notifications.open');
 
     // ── Phase 7: Global search ──
     Route::get('/search', SearchController::class)->name('search');

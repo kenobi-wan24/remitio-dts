@@ -79,10 +79,10 @@ class DemoDataSeeder extends Seeder
                 'created_by' => $users->random()->id,
             ]);
 
-            Document::factory()
+            $document = Document::factory()
                 ->state(fn () => ['client_id' => $walkIn->id, 'legal_case_id' => null, 'created_by' => $users->random()->id])
-                ->create()
-                ->each(fn (Document $doc) => $this->simulateHistory($doc));
+                ->create();
+            $this->simulateHistory($document);
         }
 
         // 2) Cases + documents per client

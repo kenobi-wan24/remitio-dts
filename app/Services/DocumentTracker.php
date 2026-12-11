@@ -116,7 +116,7 @@ class DocumentTracker
      */
     public function record(Document $document, MovementAction $action, array $data, User $actor, ?UploadedFile $file = null): DocumentMovement
     {
-        return DB::transaction(function () use ($document, $action, $data, $actor, $file) {
+        $movement = DB::transaction(function () use ($document, $action, $data, $actor, $file) {
             // Lock the row so two people can't move the same document at the same instant
             $document = Document::query()->lockForUpdate()->findOrFail($document->id);
 
@@ -215,6 +215,10 @@ class DocumentTracker
 
             return $movement;
         });
+
+        $this->notify($movement);
+
+        return $movement;
     }
 
     /**
@@ -225,7 +229,7 @@ class DocumentTracker
      */
     public function changePriority(Document $document, MovementAction $action, array $data, User $actor): DocumentMovement
     {
-        return DB::transaction(function () use ($document, $action, $data, $actor) {
+        $movement = DB::transaction(function () use ($document, $action, $data, $actor) {
             $document = Document::query()->lockForUpdate()->findOrFail($document->id);
             $reason = trim((string) ($data['reason'] ?? ''));
 
@@ -263,6 +267,20 @@ class DocumentTracker
 
             return $movement;
         });
+
+        $this->notify($movement);
+
+        return $movement;
+    }
+
+    /** Tell whoever needs to know. A notification problem (mail, queue) must never undo or block a movement. */
+    private function notify(DocumentMovement $movement): void
+    {
+        try {
+            app(DocumentNotifier::class)->movement($movement);
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 
     /** Flash message after a movement is saved. */
@@ -296,9 +314,26 @@ class DocumentTracker
         return $document->movements()->whereIn('to_status', DocumentStatus::lawyerValues())->value('acted_by');
     }
 
-    /** Newest file on the document — new drafts become its next version. */
+    /**
+     * The draft that a new Submit / Resubmit becomes the next version of.
+     * The first submission starts its own file (v1). Later ones continue the file that was
+     * current at the previous submission, so supporting papers added through the Files card
+     * (which are "not for drafts") never become part of the draft's version chain.
+     */
     private function latestFile(Document $document): ?DocumentAttachment
     {
-        return DocumentAttachment::where('document_id', $document->id)->latest('id')->first();
+        $lastSubmission = $document->movements()
+            ->whereIn('action', [MovementAction::SubmittedForReview->value, MovementAction::Resubmitted->value])
+            ->latest('id')
+            ->first();
+
+        if (! $lastSubmission) {
+            return null;
+        }
+
+        return DocumentAttachment::where('document_id', $document->id)
+            ->where('created_at', '<=', $lastSubmission->created_at)
+            ->latest('id')
+            ->first();
     }
 }

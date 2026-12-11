@@ -1,0 +1,42 @@
+REVISION 2 - NOTIFICATIONS (BELL + GMAIL)
+Accounts (password: password): admin@remitio.test - attorney@remitio.test (Lawyer) - secretary@remitio.test
+First give two users REAL email addresses you can open (Administration > Users > Edit), e.g. your own Gmail
+for the secretary and a second address for the lawyer. Then follow NOTIFICATIONS_SETUP.txt.
+
+AFTER EXTRACTING (over your existing folder)
+  php artisan migrate
+  php artisan config:clear
+  php artisan view:clear
+  Start:  php artisan serve   and in a 2nd terminal:  php artisan queue:work
+  (optional) php artisan test   (134 tests)
+
+BELL
+[ ] A bell icon sits in the top bar next to your name
+[ ] Log in as the secretary: record a document, Start drafting, Submit for review to the lawyer
+[ ] Log in as the lawyer (other browser/private window): within ~30 s the bell shows a red "1"
+[ ] Bell page lists "For your review - DOC-... " with who sent it, client, status and time
+[ ] Clicking it opens the document and the unread dot disappears; the number drops to 0
+[ ] "Mark all as read" clears every unread notification
+
+WHO GETS TOLD WHEN
+[ ] Submit / resubmit for review -> the chosen lawyer
+[ ] Lawyer: Revision required (with comment) -> the person who sent it ("Revision required" + the comment)
+[ ] Lawyer: Approve -> the person who sent it
+[ ] Hand over to someone -> that person only
+[ ] Record a document and assign it to someone else -> that person ("New document assigned to you")
+[ ] Put on hold / urgency changed by someone else -> the holder
+[ ] You are never notified about something you did yourself
+
+EMAIL
+[ ] The lawyer/secretary receives an email: subject "[Remitio DTS] For your review: DOC-..."
+[ ] It shows document code and title, client, status, who did it, and the note; the "Open document" button opens the document
+[ ] Demo (.test) addresses get the bell only, no email
+[ ] My Profile > untick "Email me about my documents" > Save: no more emails for that person, the bell still works
+[ ] With the Notifications window closed, emails wait and are sent when it is started again
+[ ] Stop the internet, move a document: the document still saves; the email is sent later when the internet is back (queue mode)
+
+CONFIDENTIAL
+[ ] Mark a document confidential and move it: the email says "Confidential document", with no client and no note
+
+SECURITY
+[ ] Type another person's notification address (/notifications/<id>/open) as someone else: 404, nothing changes

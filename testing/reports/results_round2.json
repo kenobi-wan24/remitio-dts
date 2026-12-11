@@ -1,0 +1,89 @@
+{
+  "TC-041": {
+    "status": "Pass",
+    "evidence": [
+      "TC-041_a_closed_before",
+      "R2_TC-041_closed_case_page"
+    ],
+    "actual": "Re-test after DEF-001 fix: the case saved with date closed = date opened (2026-12-01) now opens: /cases/35 -> HTTP 200, status Closed shown. (Rejection of closed-before-opened confirmed in round 1.)",
+    "executed_at": "12/11/2026, 10:38:13 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-014": {
+    "status": "Pass",
+    "evidence": [
+      "TC-014_closed_case_page",
+      "R2_TC-014_case_archived"
+    ],
+    "actual": "Archive case button shown: true. After archiving: message \"Case RR-2026-0035 archived.\"; Archived badge: true; Kept at \"Archive Room - Cabinet 3\": true; archived by Jessa Mae Torres shown: true.",
+    "executed_at": "12/11/2026, 10:38:16 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-033": {
+    "status": "Pass",
+    "evidence": [
+      "R2_TC-033_open_case_no_archive",
+      "R2_TC-033_after_direct_request"
+    ],
+    "actual": "Archive case button on the Open case: false. Direct archive request -> 3xx redirect (route now exists); message after: \"Close the case first (set its status to Closed), then archive it.\"; case still Open: true.",
+    "executed_at": "12/11/2026, 10:38:18 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-008": {
+    "status": "Pass",
+    "evidence": [
+      "R2_TC-008_a_for_review",
+      "R2_TC-008_b_files_versions"
+    ],
+    "actual": "Re-test on DOC-2026-00074 (PDF on record + supporting 10,240 KB PDF + submitted draft). Message \"Sent to Atty. Daniel Uy for review.\"; status \"Review\"; with \"Atty. Daniel Uy\". Files panel: \"Files & Versions (3) DOCX qa_draft_v1.docx v1 941 B · Dec 11, 2026 02:38 PM · Rodel Navarro Download PDF qa_10240KB.pdf v1 10.0 MB · Dec 11, 2026 02:38 PM · Jessa Mae Torres View Download PDF qa_sample.pdf v1 605 B · Dec 11, 2026 02:38 PM · Jessa Mae Torres View Download Add other files (scans, supporting papers) Click to choose\".",
+    "executed_at": "12/11/2026, 10:38:36 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-048": {
+    "status": "Pass",
+    "evidence": [
+      "R2_TC-048_signin"
+    ],
+    "actual": "Redirected to /dashboard; shows \"Atty. Carmela Reyes\" with role Administrator: true.",
+    "executed_at": "12/11/2026, 10:38:47 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-049": {
+    "status": "Pass",
+    "evidence": [
+      "R2_TC-049_document_recorded"
+    ],
+    "actual": "Recorded DOC-2026-00075 (/documents/75); status \"Request In\"; with \"Jessa Mae Torres\"; qa_sample.pdf listed: true.",
+    "executed_at": "12/11/2026, 10:38:53 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-050": {
+    "status": "Pass",
+    "evidence": [
+      "R2_TC-050_forwarded"
+    ],
+    "actual": "Message \"Handed over to Rodel Navarro.\"; Currently With \"Rodel Navarro\"; Handed Over entry with remarks in history: true.",
+    "executed_at": "12/11/2026, 10:38:57 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-051": {
+    "status": "Pass",
+    "evidence": [
+      "R2_TC-051_a_archived",
+      "R2_TC-051_b_lawyer_unarchived"
+    ],
+    "actual": "New Closed case /cases/36 opened (HTTP 200); archive message \"Case RR-2026-0036 archived.\"; Archived with \"Archive Room - Cabinet 4\": true. Unarchive button for Staff: false; for Lawyer: true; lawyer unarchive message \"Case RR-2026-0036 unarchived. It is Closed again.\" (case Closed again: true).",
+    "executed_at": "12/11/2026, 10:39:06 PM",
+    "method": "UI (real browser: headless Chrome via DevTools protocol)"
+  },
+  "TC-052": {
+    "status": "Pass",
+    "actual": "php artisan test after the corrections: Tests: 151 passed (634 assertions), Duration 17.57 s. Before the corrections: 138-139 passed, 12-13 failed (ArchiveTest x11, DashboardKpiTest x1, RoleAccessTest intermittent).",
+    "evidence": [
+      "automated_run_1_before_correction.txt",
+      "automated_run_2_after_correction.txt"
+    ],
+    "executed_at": "12/11/2026, 10:39:13 PM",
+    "method": "Automated (PHPUnit feature tests, SQLite in-memory)"
+  }
+}

@@ -155,6 +155,15 @@ class DocumentController extends Controller
             return $document;
         });
 
+        // Tell the assigned holder, if it is someone other than the person recording it
+        try {
+            if ($first = $document->movements()->oldest('id')->first()) {
+                app(\App\Services\DocumentNotifier::class)->movement($first);
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
         return redirect()
             ->route('documents.show', $document)
             ->with('success', "Document recorded. Tracking code: {$document->tracking_code}");

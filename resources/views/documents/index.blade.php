@@ -1,14 +1,14 @@
 @php use App\Enums\DocumentStatus; @endphp
 
-<x-app-layout :title="$showTrashed ? 'Removed Documents' : 'Documents'">
-    <x-page-header :title="$showTrashed ? 'Removed Documents' : 'Documents'"
+<x-app-layout :title="$showTrashed ? 'Deleted Documents' : 'Documents'">
+    <x-page-header :title="$showTrashed ? 'Deleted Documents' : 'Documents'"
         subtitle="{{ number_format($documents->total()) }} {{ str('document')->plural($documents->total()) }} {{ $showTrashed ? 'deleted' : 'found' }}">
         <x-slot name="actions">
             @can('admin')
                 @if ($showTrashed)
                     <x-button variant="secondary" :href="route('documents.index')" icon="arrow-left">Back to Documents</x-button>
                 @else
-                    <x-button variant="ghost" :href="route('documents.index', ['view' => 'deleted'])" icon="trash">Removed records</x-button>
+                    <x-button variant="ghost" :href="route('documents.index', ['view' => 'deleted'])" icon="trash">Deleted records</x-button>
                 @endif
             @endcan
             @unless ($showTrashed)

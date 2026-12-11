@@ -1,0 +1,181 @@
+{
+  "_note": "DRAFT user stories prepared for the IT14/L 2nd Lab Exam. No user stories existed before; these are derived from the approved IT12 Chapter 3 Functional & Non-Functional Requirements (remitio_combined_chapter_1-5.docx) and the panel-revision checklists in the repository (TEST_CHECKLIST_*.txt). Limits marked [impl] come from the implemented validation rules, not from Chapter 3. To be confirmed by the group.",
+  "stories": [
+    {
+      "id": "US-01", "role": "office user (Administrator, Lawyer or Staff)",
+      "story": "As an office user, I want to sign in with the account the Administrator gave me, so that only authorized personnel can use the system.",
+      "module": "Authentication (Sign-in / Sign-out)",
+      "functions": ["Sign in", "Sign out", "Login throttling", "Route protection"],
+      "source": "Ch.3 FR User Accounts and Access; NFR-01",
+      "ac": [
+        "AC1: An active user with the correct email and password is taken to the Dashboard, which shows the user's name and role.",
+        "AC2: A wrong password or unknown email shows an error and the user stays on the sign-in page.",
+        "AC3: Email and password are required.",
+        "AC4: A deactivated account cannot sign in.",
+        "AC5: No page of the system can be opened without signing in; the user is sent to the sign-in page.",
+        "AC6: [impl] After 5 failed attempts for the same email, further attempts are temporarily blocked."
+      ]
+    },
+    {
+      "id": "US-02", "role": "Administrator",
+      "story": "As the Administrator, I want to create and manage user accounts, so that each office member has their own controlled access.",
+      "module": "Administration - Users",
+      "functions": ["Create user", "Edit user", "Deactivate / reactivate user", "Role-based access to admin pages"],
+      "source": "Ch.3 FR User Accounts and Access; NFR-02, NFR-03",
+      "ac": [
+        "AC1: The Administrator can create an account (name, email, role, password) and the new user can sign in.",
+        "AC2: The email address must be unique.",
+        "AC3: [impl] The password must be at least 8 characters and contain letters and numbers.",
+        "AC4: The Administrator can deactivate and reactivate accounts.",
+        "AC5: The Administrator cannot deactivate their own account (NFR-03).",
+        "AC6: Staff cannot open administration pages (users, document types, activity log, backup) (NFR-02)."
+      ]
+    },
+    {
+      "id": "US-03", "role": "Administrator / Staff",
+      "story": "As office staff, I want to record clients with a unique client code, so that each client has one complete record.",
+      "module": "Clients",
+      "functions": ["Add client", "Client code generation", "Duplicate client warning", "Client profile"],
+      "source": "Ch.3 FR Client Management; NFR-07",
+      "ac": [
+        "AC1: A saved client receives a unique client code in the format CL-YYYY-#### and the client profile is shown.",
+        "AC2: Required fields must be filled before the client is saved (NFR-07).",
+        "AC3: [impl] The contact number accepts 7 to 30 characters (digits, spaces, + ( ) -).",
+        "AC4: [impl] Name fields accept at most 100 characters.",
+        "AC5: The system warns of a possible duplicate client (same name, company name, contact number or email) before saving.",
+        "AC6: The client profile shows the client's cases and documents."
+      ]
+    },
+    {
+      "id": "US-04", "role": "Administrator / Staff",
+      "story": "As office staff, I want to open cases linked to a client, so that every legal matter and its documents are kept together.",
+      "module": "Cases",
+      "functions": ["Open case", "Case code generation", "Date validation"],
+      "source": "Ch.3 FR Case Management; NFR-07",
+      "ac": [
+        "AC1: A saved case receives a unique case code in the format RR-YYYY-#### and is linked to the selected client.",
+        "AC2: Title, client, case type, status and date opened are required.",
+        "AC3: The date opened cannot be in the future.",
+        "AC4: The date closed cannot be earlier than the date opened."
+      ]
+    },
+    {
+      "id": "US-05", "role": "Administrator / Staff",
+      "story": "As office staff, I want to record a received document with its client, case, holder and files, so that every document can be tracked from the start.",
+      "module": "Documents - Record Document; Files",
+      "functions": ["Record document", "Tracking code generation", "Attachment upload", "Duplicate document warning"],
+      "source": "Ch.3 FR Document Recording; FR Files and Version Control; NFR-07",
+      "ac": [
+        "AC1: A recorded document receives a unique tracking code DOC-YYYY-##### and its status is set to Received (shown as 'Request In' in Workflow v2).",
+        "AC2: Title, document type, client, date received and current holder are required.",
+        "AC3: The date received cannot be in the future.",
+        "AC4: Files can be PDF, Word, Excel, JPG or PNG, up to 10 MB each; other types and larger files are rejected.",
+        "AC5: The system warns of a possible duplicate document (same client, type and title within 30 days) before saving."
+      ]
+    },
+    {
+      "id": "US-06", "role": "Administrator / Lawyer / Staff",
+      "story": "As office staff, I want to record each movement of a document, so that the office always knows its status, who holds it, and its full history.",
+      "module": "Document Tracking (Workflow v2)",
+      "functions": ["Record movement", "Forward", "Submit for review", "Approve (lawyer)", "Tracking history"],
+      "source": "Ch.3 FR Document Tracking; NFR-06; Workflow v2 revision",
+      "ac": [
+        "AC1: Recording a movement updates the document's status and current holder and adds a Tracking History entry with the person, date/time and remarks.",
+        "AC2: Forwarding requires choosing who receives the document, and the receiver must be different from the current holder.",
+        "AC3: The Tracking History cannot be edited or deleted.",
+        "AC4: Only lawyers (Administrator or Lawyer role) can approve a document; Staff cannot."
+      ]
+    },
+    {
+      "id": "US-07", "role": "Administrator / Staff",
+      "story": "As office staff, I want to upload drafts as new file versions, so that the lawyer reviews the right version and older versions are kept.",
+      "module": "Files and Version Control",
+      "functions": ["Upload file version on submit for review", "Version list", "Protected download"],
+      "source": "Ch.3 FR Files and Version Control; NFR-04",
+      "ac": [
+        "AC1: A file uploaded with Submit for Review is stored as a new version with its note and listed under Files & Versions.",
+        "AC2: Files can only be downloaded by signed-in users (NFR-04)."
+      ]
+    },
+    {
+      "id": "US-08", "role": "Administrator / Staff",
+      "story": "As office staff, I want to search documents, cases and clients from any page, so that I can find a record quickly.",
+      "module": "Global Search",
+      "functions": ["Keyword search", "Exact code lookup"],
+      "source": "Ch.3 FR Search, Dashboard, and Reports",
+      "ac": [
+        "AC1: Typing a record's exact code opens that record directly.",
+        "AC2: A keyword lists matching documents, cases and clients.",
+        "AC3: A search with no match tells the user that nothing was found."
+      ]
+    },
+    {
+      "id": "US-09", "role": "Administrator / Staff",
+      "story": "As an office user, I want a dashboard of my workload, so that I can see what needs action without searching.",
+      "module": "Dashboard",
+      "functions": ["KPI cards", "Documents held by me"],
+      "source": "Ch.3 FR Search, Dashboard, and Reports",
+      "ac": [
+        "AC1: The dashboard shows active cases, documents in process, overdue documents and documents held by the signed-in user.",
+        "AC2: The 'held by me' figure equals the number of documents the user currently holds."
+      ]
+    },
+    {
+      "id": "US-10", "role": "Administrator / Staff",
+      "story": "As office staff, I want printable reports that can be exported to CSV, so that I can give summaries to the lawyers.",
+      "module": "Reports",
+      "functions": ["Documents report", "Movements report", "CSV export"],
+      "source": "Ch.3 FR Search, Dashboard, and Reports",
+      "ac": [
+        "AC1: The Documents report and the Document Movements report can be generated and exported to a CSV file that contains the recorded data."
+      ]
+    },
+    {
+      "id": "US-11", "role": "Administrator",
+      "story": "As the Administrator, I want to delete and restore records, so that mistakes can be removed without losing data permanently.",
+      "module": "Administration - Delete / Restore",
+      "functions": ["Delete document", "Deleted records list", "Restore"],
+      "source": "Ch.3 FR Administration; NFR-02; NFR-15",
+      "ac": [
+        "AC1: The Administrator can delete a document; it moves to the deleted records list and can be restored.",
+        "AC2: Staff cannot delete documents."
+      ]
+    },
+    {
+      "id": "US-12", "role": "Administrator / Lawyer / Staff",
+      "story": "As office staff, I want to archive a closed case and record where it is kept, so that finished matters are separated from active work.",
+      "module": "Cases - Archive / Unarchive (Panel Revision Phase A)",
+      "functions": ["Archive case", "Unarchive case (lawyer only)", "Archived case read-only"],
+      "source": "Panel revision Phase A (TEST_CHECKLIST_PANEL_A_ARCHIVE.txt)",
+      "ac": [
+        "AC1: A Closed case with no document still in process can be archived after entering where it is kept; it then shows the Archived badge and the location.",
+        "AC2: A case that is not Closed cannot be archived.",
+        "AC3: Only a lawyer can unarchive a case; Staff cannot."
+      ]
+    },
+    {
+      "id": "US-13", "role": "Administrator / Lawyer / Staff",
+      "story": "As an office user, I want to be notified when a document is handed to me or needs my review, so that I can act on it without being told in person.",
+      "module": "Notifications (Revision 2)",
+      "functions": ["Bell notification", "Notification list", "Open from notification"],
+      "source": "Revision 2 (TEST_CHECKLIST_REVISION2_NOTIFICATIONS.txt)",
+      "ac": [
+        "AC1: When a document is submitted to a lawyer for review, that lawyer receives a bell notification naming the document.",
+        "AC2: When a document is assigned to someone else on recording, that person receives a 'New document assigned to you' notification.",
+        "AC3: Opening a notification opens the document and marks it as read."
+      ]
+    },
+    {
+      "id": "US-14", "role": "Administrator",
+      "story": "As the Administrator, I want to back up the system and see the activity log, so that data can be recovered and every action is traceable.",
+      "module": "Administration - Backup & Restore; Activity Log",
+      "functions": ["Back up now", "Restore (RESTORE + password)", "Activity log"],
+      "source": "Ch.3 FR Administration; NFR-12; NFR-13",
+      "ac": [
+        "AC1: The Administrator can create a backup, which is listed as a dated .zip file.",
+        "AC2: A restore is only carried out after typing RESTORE and entering the account password; otherwise it is refused and nothing changes.",
+        "AC3: Document movements are recorded in the activity log with the user who performed them."
+      ]
+    }
+  ]
+}
