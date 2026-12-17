@@ -21,7 +21,7 @@
             </ul>
         </x-card>
     @elseif ($documentsTotal + $casesTotal + $clientsTotal === 0)
-        <x-empty-state icon="magnifying-glass" title="No results for “{{ $q }}”"
+        <x-empty-state icon="magnifying-glass" :title="'No results for “'.$q.'”'"
             message="Check the spelling, try fewer words, or search by code or contact number." />
     @else
         <p class="mb-4 text-sm text-slate-500">

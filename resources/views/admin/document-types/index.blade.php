@@ -55,7 +55,7 @@
                                         </form>
                                         @if ($type->documents_count === 0)
                                             <x-confirm-delete :action="route('admin.document-types.destroy', $type)" label=""
-                                                title="Delete “{{ $type->name }}”?" message="This type is not used by any document." />
+                                                :title="'Delete “'.$type->name.'”?'" message="This type is not used by any document." />
                                         @endif
                                     </div>
                                 </td>

@@ -1,5 +1,5 @@
 <x-app-layout title="Edit Case">
-    <x-page-header title="Edit Case" subtitle="{{ $case->case_code }} · {{ $case->title }}"
+    <x-page-header title="Edit Case" :subtitle="$case->case_code.' · '.$case->title"
         :back="route('cases.show', $case)" />
 
     <form method="POST" action="{{ route('cases.update', $case) }}" class="max-w-4xl">

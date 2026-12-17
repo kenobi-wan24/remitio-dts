@@ -42,7 +42,7 @@
 
         @can('delete', $attachment)
             <x-confirm-delete :action="route('attachments.destroy', $attachment)" label=""
-                title="Delete this file version?" message="“{{ $attachment->original_name }}” (v{{ $attachment->version }}) will be permanently removed." />
+                title="Delete this file version?" :message="'“'.$attachment->original_name.'” (v'.$attachment->version.') will be permanently removed.'" />
         @endcan
     </div>
 </div>

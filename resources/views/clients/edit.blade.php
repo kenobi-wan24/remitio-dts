@@ -1,5 +1,5 @@
 <x-app-layout title="Edit Client">
-    <x-page-header title="Edit Client" subtitle="{{ $client->client_code }} · {{ $client->display_name }}"
+    <x-page-header title="Edit Client" :subtitle="$client->client_code.' · '.$client->display_name"
         :back="route('clients.show', $client)" />
 
     <form method="POST" action="{{ route('clients.update', $client) }}" class="max-w-4xl">

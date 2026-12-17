@@ -1,5 +1,5 @@
 <x-app-layout title="Edit Document">
-    <x-page-header title="Edit Document" subtitle="{{ $document->tracking_code }} · {{ $document->title }}"
+    <x-page-header title="Edit Document" :subtitle="$document->tracking_code.' · '.$document->title"
         :back="route('documents.show', $document)" />
 
     <form method="POST" action="{{ route('documents.update', $document) }}" class="max-w-4xl">

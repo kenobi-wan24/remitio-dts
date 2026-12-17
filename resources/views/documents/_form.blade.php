@@ -104,8 +104,8 @@
     </x-card>
 
     {{-- 11C: parties to the document (Agreements and Deeds need at least 2) --}}
-    <x-card title="Parties"
-        x-data="{
+    {{-- x-data is on a plain div: @js() is not compiled inside a component tag (DEF-005) --}}
+    <div x-data="{
             rows: @js($partyRows),
             items: @js($partyItems),
             addRow() { this.rows.push({ client_id: '', role: '', search: '', open: false }) },
@@ -121,6 +121,7 @@
                 if (rows[0] && ! rows[0].client_id && clientId) rows[0].client_id = clientId;
             }
         ">
+    <x-card title="Parties">
         <p class="-mt-1 mb-4 text-xs text-slate-500" x-show="minParties >= 2">
             This document type needs at least <strong x-text="minParties"></strong> parties, e.g. <em>First Party / Vendor</em> and <em>Second Party / Vendee</em>. Each party must be a client; add new people under Clients first.
         </p>
@@ -181,6 +182,7 @@
             @endif
         @endforeach
     </x-card>
+    </div>
 
     <x-card title="Date">
         <div class="grid gap-5 sm:grid-cols-2">

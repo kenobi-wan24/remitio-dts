@@ -1,12 +1,12 @@
-<x-app-layout :title="$showTrashed ? 'Removed Clients' : 'Clients'">
-    <x-page-header :title="$showTrashed ? 'Removed Clients' : 'Clients'"
-        subtitle="{{ number_format($clients->total()) }} {{ str('client')->plural($clients->total()) }} {{ $showTrashed ? 'removed' : 'on record' }}">
+<x-app-layout :title="$showTrashed ? 'Deleted Clients' : 'Clients'">
+    <x-page-header :title="$showTrashed ? 'Deleted Clients' : 'Clients'"
+        subtitle="{{ number_format($clients->total()) }} {{ str('client')->plural($clients->total()) }} {{ $showTrashed ? 'deleted' : 'on record' }}">
         <x-slot name="actions">
             @can('admin')
                 @if ($showTrashed)
                     <x-button variant="secondary" :href="route('clients.index')" icon="arrow-left">Back to Clients</x-button>
                 @else
-                    <x-button variant="ghost" :href="route('clients.index', ['view' => 'deleted'])" icon="trash">Removed entries</x-button>
+                    <x-button variant="ghost" :href="route('clients.index', ['view' => 'deleted'])" icon="trash">Deleted records</x-button>
                 @endif
             @endcan
             @unless ($showTrashed)
@@ -68,7 +68,7 @@
         @if (request()->hasAny(['q', 'type', 'engagement']))
             <x-empty-state icon="magnifying-glass" title="No matching clients" message="Try a different name, code, or contact number." />
         @elseif ($showTrashed)
-            <x-empty-state icon="trash" title="No removed entries" message="Removed clients will appear here and can be restored." />
+            <x-empty-state icon="trash" title="No deleted records" message="Deleted clients will appear here and can be restored." />
         @else
             <x-empty-state icon="users" title="No clients yet" message="Add the firm's first client to get started.">
                 <x-button :href="route('clients.create')" icon="plus">New Client</x-button>

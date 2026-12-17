@@ -196,7 +196,7 @@ class LegalCaseController extends Controller
 
         return redirect()
             ->route('cases.index')
-            ->with('success', "Case {$legalCase->case_code} was moved to Removed entries.");
+            ->with('success', "Case {$legalCase->case_code} was moved to Deleted records.");
     }
 
     public function restore(LegalCase $legalCase): RedirectResponse

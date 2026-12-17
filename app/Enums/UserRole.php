@@ -34,7 +34,7 @@ enum UserRole: string
     public function description(): string
     {
         return match ($this) {
-            self::Admin => 'The Lawyer/Owner. All lawyer duties, plus users, document types, backups, activity log and removed entries.',
+            self::Admin => 'The Lawyer/Owner. All lawyer duties, plus users, document types, backups, activity log and deleted records.',
             self::Lawyer => 'Reviews, approves, signs and notarizes. Sees confidential matters assigned to them. No administrator tools.',
             self::Staff => 'Records clients, cases and documents, drafts, and moves documents through the workflow.',
         };

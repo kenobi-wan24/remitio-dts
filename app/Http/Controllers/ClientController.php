@@ -144,7 +144,7 @@ class ClientController extends Controller
 
         return redirect()
             ->route('clients.index')
-            ->with('success', "Client {$client->client_code} was moved to Removed entries.");
+            ->with('success', "Client {$client->client_code} was moved to Deleted records.");
     }
 
     public function restore(Client $client): RedirectResponse

@@ -7,7 +7,7 @@
             <x-button variant="secondary" :href="route('clients.edit', $client)" icon="pencil-square">Edit</x-button>
             @can('delete', $client)
                 <x-confirm-delete :action="route('clients.destroy', $client)"
-                    title="Delete {{ $client->display_name }}?"
+                    :title="'Delete '.$client->display_name.'?'"
                     message="The client will be moved to Deleted records. This is only allowed if they have no cases or documents." />
             @endcan
         </x-slot>
@@ -118,7 +118,7 @@
                                     @endif
                                     @can('delete', $validId)
                                         <x-confirm-delete :action="route('client-ids.destroy', $validId)" label=""
-                                            title="Remove this ID?" message="{{ $validId->id_type }} {{ $validId->masked }} and its scan will be removed." />
+                                            title="Remove this ID?" :message="$validId->id_type.' '.$validId->masked.' and its scan will be removed.'" />
                                     @endcan
                                 </div>
                             </li>
