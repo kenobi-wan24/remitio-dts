@@ -2,7 +2,7 @@
 
 | Folder | Contents |
 |---|---|
-| `reports/IT14_Second_Laboratory_Examination_Report.docx` | **The consolidated submission** (Sections 1–5) |
+| `reports/TriDevs_LabExam2.docx` | **The consolidated submission** (Sections 1–5) |
 | `test-cases/user_stories.json` | Draft user stories US-01..US-14 with acceptance criteria |
 | `test-cases/test_cases.json` | Test case specifications TC-001..TC-052 (expected results written before execution) |
 | `test-cases/test_cases_with_results.csv` | Same, with actual results / status / remarks — opens in Excel |
