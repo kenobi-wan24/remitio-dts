@@ -95,7 +95,7 @@ WBS = [
   ('6.4', 'Turnover', [
    ('6.4.1', 'Support the first week of use', 'Issue list', QA, 16, 1, ['6.3.2'], N, '', ''),
    ('6.4.2', 'Turn over the system and obtain sign-off', 'Signed turnover form', PM, 8, 1, ['6.4.1'], N, '', ''),
-   ('6.4.3', 'Prepare the final workbook and presentation', 'Workbook and slides', PM, 20, 1, ['5.3.2'], P, '', 'Slides are not yet made')])]),
+   ('6.4.3', 'Prepare the final workbook and presentation', 'Workbook and slides', PM, 20, 1, ['5.3.2'], P, '', 'Slides are made; presentation is pending')])]),
 ]
 
 # id, category, risk, WBS, stories, probability 1-5, impact 1-5, extra hours, role, strategy, prevention, contingency, trigger, status, remarks
