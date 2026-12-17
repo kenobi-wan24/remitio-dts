@@ -1,0 +1,628 @@
+{
+ "TC-001": {
+  "status": "Passed",
+  "actual": "The Dashboard opened and the top bar showed Atty. Carmela Reyes. The Activity Log has a new \"Logged in\" entry for Atty. Carmela Reyes.",
+  "evidence": [
+   "TC-001_a",
+   "TC-001_b"
+  ],
+  "at": "2026-12-17 11:29"
+ },
+ "TC-002": {
+  "status": "Passed",
+  "actual": "The Sign in page showed \"These credentials do not match our records.\" Opening /dashboard afterwards returned to /login.",
+  "evidence": [
+   "TC-002"
+  ],
+  "at": "2026-12-17 11:29"
+ },
+ "TC-003": {
+  "status": "Passed",
+  "actual": "Blank fields: \"The email field is required. | The password field is required.\" Unregistered email: \"These credentials do not match our records.\" The user stayed signed out.",
+  "evidence": [
+   "TC-003_a",
+   "TC-003_b"
+  ],
+  "at": "2026-12-17 11:29"
+ },
+ "TC-004": {
+  "status": "Passed",
+  "actual": "Attempts 1 to 5 each showed \"These credentials do not match our records.\" Attempt 6, with the correct password, showed \"Too many login attempts. Please try again in 50 seconds.\"",
+  "evidence": [
+   "TC-004_a",
+   "TC-004_b"
+  ],
+  "at": "2026-12-17 11:29"
+ },
+ "TC-005": {
+  "status": "Passed",
+  "actual": "Message: \"Account created for Test Staff One. Give them their password privately; they can change it under My Profile.\" The Users list shows the account as Active. The new user signed in and reached the Dashboard.",
+  "evidence": [
+   "TC-005_a",
+   "TC-005_b",
+   "TC-005_c"
+  ],
+  "at": "2026-12-17 11:29"
+ },
+ "TC-006": {
+  "status": "Passed",
+  "actual": "The Administrator saw \"Test Staff One has been deactivated and can no longer sign in.\" On the next click, the user's open session went from the Clients page to Sign in with \"Your account has been deactivated. Please contact the administrator.\"",
+  "evidence": [
+   "TC-006_a",
+   "TC-006_b"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-007": {
+  "status": "Passed",
+  "actual": "Sign in was refused with \"This account has been deactivated. Please contact the administrator.\"",
+  "evidence": [
+   "TC-007"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-008": {
+  "status": "Passed",
+  "actual": "The Deactivate button was disabled. The direct request showed \"You cannot deactivate your own account.\" The account is still Active.",
+  "evidence": [
+   "TC-008_a",
+   "TC-008_b"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-009": {
+  "status": "Passed",
+  "actual": "7 characters: rejected with \"The password field must be at least 8 characters.\" 8 characters: accepted with \"Account created for Password Boundary. Give them their password privately; they can change it under My Profile.\"",
+  "evidence": [
+   "TC-009_a",
+   "TC-009_b"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-010": {
+  "status": "Passed",
+  "actual": "Administration menu shown to Staff: no. Users, Document Types and Backup returned 403, 403, 403.",
+  "evidence": [
+   "TC-010"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-014": {
+  "status": "Passed",
+  "actual": "The client was saved and the profile opened. Message: \"Client CL-2026-0026 (Ramon Dizon) has been added.\"",
+  "evidence": [
+   "TC-014_a",
+   "TC-014_b"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-015": {
+  "status": "Passed",
+  "actual": "Not saved. Errors: \"The last name is required for individual clients. | The first name is required for individual clients. | Select the civil status. | Select the gender. | The contact number field is required.\" The number of clients stayed at 26.",
+  "evidence": [
+   "TC-015"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-016": {
+  "status": "Passed",
+  "actual": "A \"Possible duplicate client\" warning listed CL-2026-0026. No second client was saved (26 clients before and after).",
+  "evidence": [
+   "TC-016"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-017": {
+  "status": "Passed",
+  "actual": "The client was saved without a warning as CL-2026-0027.",
+  "evidence": [
+   "TC-017"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-018": {
+  "status": "Passed",
+  "actual": "The case was saved as RR-2026-0031. The page showed Ramon Dizon, Atty. Daniel Uy and docket RAB-XI-00001-26.",
+  "evidence": [
+   "TC-018_a",
+   "TC-018_b"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-019": {
+  "status": "Passed",
+  "actual": "The case was not saved. Error: \"The client field is required.\"",
+  "evidence": [
+   "TC-019"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-020": {
+  "status": "Passed",
+  "actual": "The case shows Closed with date closed 2026-12-17.",
+  "evidence": [
+   "TC-020"
+  ],
+  "at": "2026-12-17 11:30"
+ },
+ "TC-021": {
+  "status": "Passed",
+  "actual": "Message: \"Case RR-2026-0032 archived.\" The case page shows Archived, the date and \"Vault Cabinet 3\".",
+  "evidence": [
+   "TC-021_a",
+   "TC-021_b"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-022": {
+  "status": "Passed",
+  "actual": "2026-11-30: rejected with \"The date closed field must be a date after or equal to date opened.\" 2026-12-01: accepted and the case page opened.",
+  "evidence": [
+   "TC-022_a",
+   "TC-022_b"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-023": {
+  "status": "Passed",
+  "actual": "Saved as DOC-2026-00075. Status: Request In; Currently With: Jessa Mae Torres; Location: Cabinet B - Drawer 1; history entries: 1.",
+  "evidence": [
+   "TC-023_a",
+   "TC-023_b"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-072": {
+  "status": "Passed",
+  "actual": "The profile lists case RR-2026-0031 and document DOC-2026-00075.",
+  "evidence": [
+   "TC-072"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-024": {
+  "status": "Passed",
+  "actual": "The document was not saved. Error: \"The title field is required.\"",
+  "evidence": [
+   "TC-024"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-025": {
+  "status": "Passed",
+  "actual": "1 party: not saved, with \"Contract / Agreement documents need at least 2 parties. Add each party below (e.g. First Party and Second Party).\" 2 parties: saved.",
+  "evidence": [
+   "TC-025_a",
+   "TC-025_b",
+   "TC-025_c"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-026": {
+  "status": "Passed",
+  "actual": "The warning \"This document may already be recorded\" listed DOC-2026-00075. No second document was saved.",
+  "evidence": [
+   "TC-026"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-027": {
+  "status": "Passed",
+  "actual": "Received 2026-11-17 (30 days ago): warning shown: yes, saved: no. Received 2026-11-16 (31 days ago): saved without a warning: yes.",
+  "evidence": [
+   "TC-027_a",
+   "TC-027_b"
+  ],
+  "at": "2026-12-17 11:31"
+ },
+ "TC-028": {
+  "status": "Passed",
+  "actual": "\"Drafting started.\" changed the status to Draft. \"Sent to Atty. Daniel Uy for review.\" changed it to Review, with Atty. Daniel Uy. The history has 2 new entries (3 in total).",
+  "evidence": [
+   "TC-028_a",
+   "TC-028_b"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-039": {
+  "status": "Passed",
+  "actual": "Approve was not offered to Staff. After the direct request the status was still Review and no file was marked FINAL.",
+  "evidence": [
+   "TC-039"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-059": {
+  "status": "Passed",
+  "actual": "The list showed \"For your review · DOC-2026-00080 Jessa Mae Torres sent this document to you for review. Demand Letter (Final Exam) · Ramon Dizon · Review \"Draft ready\"\" Clicking it opened DOC-2026-00080.",
+  "evidence": [
+   "TC-059_a",
+   "TC-059_b"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-013": {
+  "status": "Passed",
+  "actual": "Approve offered to the Lawyer: yes. /admin/users returned 403.",
+  "evidence": [
+   "TC-013_a",
+   "TC-013_b"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-029": {
+  "status": "Passed",
+  "actual": "\"Returned to Jessa Mae Torres for revision.\" changed the status to Revision. \"Sent to Atty. Daniel Uy for review.\" changed it back to Review. Both steps and the remarks are in the history.",
+  "evidence": [
+   "TC-029_a",
+   "TC-029_b"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-037": {
+  "status": "Passed",
+  "actual": "draft_v2.docx is listed as v2 with the note \"Added party address\". draft_v1.docx is still listed as v1 and can be downloaded.",
+  "evidence": [
+   "TC-037"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-038": {
+  "status": "Passed",
+  "actual": "\"Approved. The approved version is now marked FINAL.\" Status: Approved. Only v2 is marked FINAL.",
+  "evidence": [
+   "TC-038_a",
+   "TC-038_b"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-030": {
+  "status": "Passed",
+  "actual": "Status order: Request In > Draft > Review > Approved > Finalized > Signature & Sealed > Released. The history has 7 entries and the Activity Log has 9 entries for DOC-2026-00081.",
+  "evidence": [
+   "TC-030_a",
+   "TC-030_b"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-031": {
+  "status": "Passed",
+  "actual": "7 entries, newest first: Released to Client, Signed & Sealed, Finalized, Approved, Submitted for Review, Drafting Started, Request In. Each shows who logged it. The status is Released.",
+  "evidence": [
+   "TC-031"
+  ],
+  "at": "2026-12-17 11:32"
+ },
+ "TC-041": {
+  "status": "Passed",
+  "actual": "Before saving, the form showed \"Approved (FINAL) version: draft_v1.docx (v1) — make sure this is the copy being released.\" The status became Released, and the newest history entry shows it was received by Ramon Dizon.",
+  "evidence": [
+   "TC-041_a",
+   "TC-041_b"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-032": {
+  "status": "Passed",
+  "actual": "Edit or Delete controls in the history: 0. The delete request returned 404 and the edit request returned 404. The history still has 7 entries.",
+  "evidence": [
+   "TC-032"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-033": {
+  "status": "Passed",
+  "actual": "The office time was Dec 17, 2026, 11:33 AM and the history showed Dec 17, 2026, 11:33 AM.",
+  "evidence": [
+   "TC-033"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-034": {
+  "status": "Passed",
+  "actual": "\"1 file uploaded.\" sample.pdf is listed as v1 with its size and the uploader Jessa Mae Torres. View opened the PDF.",
+  "evidence": [
+   "TC-034"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-035": {
+  "status": "Passed",
+  "actual": "10,240 KB: \"1 file uploaded.\" 10,241 KB: rejected with \"Each file must be 10 MB or smaller.\"",
+  "evidence": [
+   "TC-035_a",
+   "TC-035_b"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-036": {
+  "status": "Passed",
+  "actual": "setup.exe: \"Allowed file types: PDF, Word, Excel, JPG, PNG. | This file does not look like a real PDF, Word, Excel, JPG or PNG file.\" notes.txt: \"Allowed file types: PDF, Word, Excel, JPG, PNG. | This file does not look like a real PDF, Word, Excel, JPG or PNG file.\" Neither file is listed.",
+  "evidence": [
+   "TC-036_a",
+   "TC-036_b"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-011": {
+  "status": "Passed",
+  "actual": "Opening the file link while signed out went to /login. The file was not shown.",
+  "evidence": [
+   "TC-011"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-040": {
+  "status": "Passed",
+  "actual": "Files & Versions lists draft_v1.docx as v1 and sample.pdf as a separate v1.",
+  "evidence": [
+   "TC-040"
+  ],
+  "at": "2026-12-17 11:33"
+ },
+ "TC-042": {
+  "status": "Passed",
+  "actual": "The release form showed \"No file is marked FINAL for this document. Double-check that the approved version is the one being released.\"",
+  "evidence": [
+   "TC-042"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-043": {
+  "status": "Passed",
+  "actual": "Message: \"Recorded in the Notarial Register: Doc. No. 603; Page No. 151; Book No. I; Series of 2026.\" The same entry is shown on the document page.",
+  "evidence": [
+   "TC-043_a",
+   "TC-043_b"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-044": {
+  "status": "Passed",
+  "actual": "Rejected with \"This Doc. No. is already used in this notary's Book and Series.\" No entry was saved for the second document.",
+  "evidence": [
+   "TC-044"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-045": {
+  "status": "Passed",
+  "actual": "Searching DOC-2026-00075 opened that document directly.",
+  "evidence": [
+   "TC-045"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-046": {
+  "status": "Passed",
+  "actual": "The register listed only DOC-2026-00080 for Doc. No. 603, Series 2026.",
+  "evidence": [
+   "TC-046"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-047": {
+  "status": "Passed",
+  "actual": "The page showed \"No results for “ZZZ-NO-MATCH-999”\". No error page appeared.",
+  "evidence": [
+   "TC-047"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-012": {
+  "status": "Passed",
+  "actual": "SQL text: \"No results for “' OR 1=1 --”\". Script text: \"No results for “<script>alert(1)</script>”\", shown as text only. No error page appeared and no script ran. The text is shown exactly as typed.",
+  "evidence": [
+   "TC-012_a",
+   "TC-012_b"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-048": {
+  "status": "Passed",
+  "actual": "Dashboard and list counts: Active Cases 27 and 27; Documents In Process 69 and 69; Awaiting Review 12 and 12; Pending My Action 33 and 33.",
+  "evidence": [
+   "TC-048"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-049": {
+  "status": "Passed",
+  "actual": "Queue groups: HIGH PRIORITY 2, ROUTINE 31; total 33. Pending My Action: 33.",
+  "evidence": [
+   "TC-049"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-050": {
+  "status": "Passed",
+  "actual": "The report listed 12 documents. All of them are in Review, and the system has 12 documents in Review.",
+  "evidence": [
+   "TC-050"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-051": {
+  "status": "Passed",
+  "actual": "The CSV has 12 tracking codes, the same ones as the 12 in the report.",
+  "evidence": [
+   "TC-051"
+  ],
+  "at": "2026-12-17 11:34"
+ },
+ "TC-052": {
+  "status": "Passed",
+  "actual": "\"Document DOC-2026-00086 was moved to Deleted records.\" It is no longer in Documents and is listed in Deleted records.",
+  "evidence": [
+   "TC-052"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-053": {
+  "status": "Passed",
+  "actual": "\"Document DOC-2026-00086 has been restored.\" The document opened with the same code and its 1 history entry.",
+  "evidence": [
+   "TC-053"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-054": {
+  "status": "Passed",
+  "actual": "The log lists \"Created client CL-2026-0026 (Ramon Dizon)\" by Jessa Mae Torres, and \"Approved: document DOC-2026-00080\" by Atty. Daniel Uy. Both show the IP address 127.0.0.1.",
+  "evidence": [
+   "TC-054_a",
+   "TC-054_b"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-055": {
+  "status": "Passed",
+  "actual": "Menu item shown to Staff: no. The address returned 403.",
+  "evidence": [
+   "TC-055"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-060": {
+  "status": "Passed",
+  "actual": "The unread count was 5 before and 5 after.",
+  "evidence": [
+   "TC-060"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-061": {
+  "status": "Passed",
+  "actual": "Shown in search: no. The address returned 403. The Activity Log has \"Was refused access to document DOC-2026-00088\" by Rodel Navarro.",
+  "evidence": [
+   "TC-061_a",
+   "TC-061_b",
+   "TC-061_c"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-062": {
+  "status": "Passed",
+  "actual": "The document opened with the Confidential label. The Activity Log has \"Opened confidential document DOC-2026-00088\" by Jessa Mae Torres.",
+  "evidence": [
+   "TC-062"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-063": {
+  "status": "Passed",
+  "actual": "\"Urgency set to Critical.\" The history has \"Urgency: Normal → Critical. Reason: Hearing moved to tomorrow\".",
+  "evidence": [
+   "TC-063_a",
+   "TC-063_b"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-064": {
+  "status": "Passed",
+  "actual": "Change urgency shown to Staff: no. The request returned 403 and the urgency is still Critical.",
+  "evidence": [
+   "TC-064"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-065": {
+  "status": "Passed",
+  "actual": "Blank reason: rejected with \"Say what it is waiting for (e.g. waiting for the client's TCT copy).\" With a reason: \"Put on hold.\" and the reason was shown. Resume: \"No longer on hold.\"",
+  "evidence": [
+   "TC-065_a",
+   "TC-065_b"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-066": {
+  "status": "Passed",
+  "actual": "\"Logged as out of office: RTC Branch 12, Davao City.\" The page shows the place, purpose and Mario Santos. The status stayed Request In. It is also in the Out of Office list of the Dashboard.",
+  "evidence": [
+   "TC-066_a",
+   "TC-066_b",
+   "TC-066_c"
+  ],
+  "at": "2026-12-17 11:35"
+ },
+ "TC-067": {
+  "status": "Passed",
+  "actual": "While it was out, the only step offered was Returned to office. After \"Logged as back in the office.\", Start drafting was offered again.",
+  "evidence": [
+   "TC-067_a",
+   "TC-067_b"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-068": {
+  "status": "Passed",
+  "actual": "\"Document archived.\" Status: Archived; Location: Archive Room - Box 4.",
+  "evidence": [
+   "TC-068_a",
+   "TC-068_b"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-069": {
+  "status": "Passed",
+  "actual": "Unarchive shown to Staff: no, and the direct request left it Archived. Lawyer: \"Document unarchived. It is back to Released.\"",
+  "evidence": [
+   "TC-069_a",
+   "TC-069_b",
+   "TC-069_c"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-070": {
+  "status": "Passed",
+  "actual": "\"Valid ID added for Ramon Dizon.\" The scan opened as a PDF. The Activity Log has \"Viewed the scanned Driver's License of client CL-2026-0026\" by Jessa Mae Torres.",
+  "evidence": [
+   "TC-070"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-071": {
+  "status": "Passed",
+  "actual": "Rejected with \"The scan must be a PDF, JPG or PNG file.\" The ID was not added.",
+  "evidence": [
+   "TC-071"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-073": {
+  "status": "Passed",
+  "actual": "The client was a regular client before. After saving, both the profile and the Clients list show Retainer.",
+  "evidence": [
+   "TC-073_a",
+   "TC-073_b"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-056": {
+  "status": "Passed",
+  "actual": "\"Backup created: remitio-dts-backup-2026-12-17_113638-manual.zip. Download it and keep a copy outside this computer (USB drive or cloud).\" The download is a valid .zip (0.1 MB) with the database data and the uploaded files.",
+  "evidence": [
+   "TC-056"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-057": {
+  "status": "Passed",
+  "actual": "Small letters: \"Type RESTORE in capital letters to confirm.\" Wrong password: \"Your password is incorrect.\" The system still has 88 documents.",
+  "evidence": [
+   "TC-057_a",
+   "TC-057_b"
+  ],
+  "at": "2026-12-17 11:36"
+ },
+ "TC-058": {
+  "status": "Passed",
+  "actual": "The user was signed out with \"The backup was restored. Please sign in again.\" After signing in again, Backup Probe was gone and CL-2026-0026 Ramon Dizon was still there.",
+  "evidence": [
+   "TC-058_a",
+   "TC-058_b",
+   "TC-058_c"
+  ],
+  "at": "2026-12-17 11:36"
+ }
+}
